@@ -20,3 +20,13 @@ README.md
         ├── avatar/
         ├── esmod/
         └── realtime/
+
+## Build and preview
+
+Run `node build.mjs` from the repository root, then serve `dist` with
+`python -m http.server --directory dist`. Vercel uses this same build.
+
+Keep editing the project entries in `pdata` inside `index.html`. The build
+generates a standalone page for each entry and connects the homepage cards to
+those pages. If a published project title changes, add its existing URL slug
+to the `slugs` map in `build.mjs` to preserve shared links.
