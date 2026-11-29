@@ -63,12 +63,32 @@ const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]
 ]));
 const homepage = source
   .replace(popup, '')
+  .replace(between('  <ul class="nav-links">', '  </ul>'), `  <ul class="nav-links">
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#experience">EXPERIENCES</a></li>
+    <li><a href="#education">EDU</a></li>
+    <li><a href="#recs">REFERENCES</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+`)
+  .replace('<div class="reveal" id="education">', '<div class="reveal">')
+  .replace('<div class="subsec-header edu-h">', '<div class="subsec-header edu-h" id="education">')
   .replace(between('/* CATEGORY BUTTONS:', '</script>'), '')
   .replace('<nav class="category-nav"', '<div class="work-browser"><nav class="category-nav"')
   .replace('<!-- SPECIALIZED PORTFOLIOS -->', '</div>\n\n<!-- SPECIALIZED PORTFOLIOS -->')
   .replace('</body>', '<script type="module" src="/project-filters.js"></script>\n</body>')
   .replace('</head>', `<style>
 body { overflow-x: clip; }
+:is(#about, #experience, #education, #recs, #contact) {
+  scroll-margin-top: calc(var(--header-height, 6rem) + 0.5rem);
+}
+@media (max-width: 680px) {
+  body > nav:first-of-type { flex-direction: column; gap: 0.35rem; padding: 0.5rem 0.65rem; }
+  .nav-logo br, .nav-logo .l2 { display: none; }
+  .nav-logo .l3 { margin-left: 0.6rem; }
+  .nav-links { width: 100%; flex-wrap: wrap; justify-content: center; gap: 0 0.65rem; }
+  .nav-links a { display: block; padding: 0.65rem 0; }
+}
 .work-browser .category-nav { top: var(--header-height, 0px); }
 .work-browser .work-category[hidden] { display: none !important; }
 .work-browser .work-category { scroll-margin-top: calc(var(--header-height, 0px) + var(--filter-height, 0px) + 1rem); }

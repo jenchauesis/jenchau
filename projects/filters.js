@@ -23,8 +23,7 @@ function selectCategory(category) {
 }
 
 function syncHeaderHeight() {
-  filterBar.style.setProperty('--header-height', header.offsetHeight + 'px');
-  collection.style.setProperty('--header-height', header.offsetHeight + 'px');
+  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
   collection.style.setProperty('--filter-height', filterBar.offsetHeight + 'px');
 }
 
