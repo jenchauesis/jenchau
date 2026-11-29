@@ -51,6 +51,7 @@ const escapeHTML = value => value.replace(/[&<>"']/g, char => ({
 const output = 'dist';
 await mkdir(`${output}/projects`, { recursive: true });
 await copyFile('portrait.jpg', `${output}/portrait.jpg`);
+await copyFile('projects/filters.js', `${output}/project-filters.js`);
 await cp('projects/media', `${output}/assets/unassigned`, { recursive: true });
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
@@ -62,6 +63,20 @@ const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]
 ]));
 const homepage = source
   .replace(popup, '')
+  .replace(between('/* CATEGORY BUTTONS:', '</script>'), '')
+  .replace('<nav class="category-nav"', '<div class="work-browser"><nav class="category-nav"')
+  .replace('<!-- SPECIALIZED PORTFOLIOS -->', '</div>\n\n<!-- SPECIALIZED PORTFOLIOS -->')
+  .replace('</body>', '<script type="module" src="/project-filters.js"></script>\n</body>')
+  .replace('</head>', `<style>
+body { overflow-x: clip; }
+.work-browser .category-nav { top: var(--header-height, 0px); }
+.work-browser .work-category[hidden] { display: none !important; }
+.work-browser .work-category { scroll-margin-top: calc(var(--header-height, 0px) + var(--filter-height, 0px) + 1rem); }
+.work-browser .projects { scroll-margin-top: calc(var(--header-height, 0px) + var(--filter-height, 0px)); }
+@media (max-width: 650px) {
+  .work-browser .category-btn { flex: 0 0 auto; }
+}
+</style></head>`)
   .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => unassignedCard + match)
   .replace(dataSource, () => `const pdata = ${serialize(homepageData)};\nconst yemaCanvaEmbed = ${serialize(yemaCanvaEmbed)};\n\n`)
   .replace(between('let macBookIndex = 0;', '/* ── PDF MODAL ── */\nconst pdfLinks'), () => `
