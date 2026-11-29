@@ -1,5 +1,6 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
+import { unassigned, unassignedCard } from './projects/the-unassigned.mjs';
 
 const source = (await readFile('index.html', 'utf8')).replaceAll('\r\n', '\n');
 
@@ -14,7 +15,9 @@ const dataSource = between('const MACARTHUR_BOOK_PAGES =', '/* ── MODAL ─�
 const { pdata, MACARTHUR_BOOK_PAGES, yemaCanvaEmbed } = runInNewContext(
   `${dataSource}\n({ pdata, MACARTHUR_BOOK_PAGES, yemaCanvaEmbed })`
 );
+pdata.theUnassigned = unassigned;
 const slugs = {
+  theUnassigned: 'the-unassigned',
   yemaMoon: 'yema-moon-boutique',
   parislying: 'paris-is-lying',
   alpinerae: 'the-alpine-rae',
@@ -35,6 +38,9 @@ const popup = between('<!-- MODAL -->\n<div class="modal-overlay"', '\n<script>'
 const book = between('let macBookIndex = 0;', "document.addEventListener('keydown', e => {\n  const overlay");
 const render = between('function openModal(id) {', "  const overlay = document.getElementById('modal-overlay');\n  const modalBody")
   .replace('function openModal(id)', 'function renderProject(id)')
+  .replace('    if (m.video) {', "    if (m.anchor) div.id = m.anchor;\n    if (m.video) {")
+  .replace('<iframe src="${m.video}"', '<iframe loading="lazy" src="${m.video}"')
+  .replace('<img src="${m.src}"', '<img loading="lazy" decoding="async" src="${m.src}"')
   .replace("    pdfFrame.src = '';", "    pdfFrame.removeAttribute('src');") + '}';
 
 const serialize = value => JSON.stringify(value).replaceAll('<', '\\u003c');
@@ -45,6 +51,7 @@ const escapeHTML = value => value.replace(/[&<>"']/g, char => ({
 const output = 'dist';
 await mkdir(`${output}/projects`, { recursive: true });
 await copyFile('portrait.jpg', `${output}/portrait.jpg`);
+await cp('projects/media', `${output}/assets/unassigned`, { recursive: true });
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
   id, {
@@ -55,6 +62,7 @@ const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]
 ]));
 const homepage = source
   .replace(popup, '')
+  .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => unassignedCard + match)
   .replace(dataSource, () => `const pdata = ${serialize(homepageData)};\nconst yemaCanvaEmbed = ${serialize(yemaCanvaEmbed)};\n\n`)
   .replace(between('let macBookIndex = 0;', '/* ── PDF MODAL ── */\nconst pdfLinks'), () => `
 const projectURLs = ${serialize(pages)};
@@ -93,10 +101,16 @@ const markup = popup
 for (const [id, project] of Object.entries(pdata)) {
   const slug = pages[id];
   const projectHead = head.replace(/<title>.*<\/title>/, () => `<title>${escapeHTML(project.title)} | Jen Chau</title>`);
-  const projectMarkup = markup.replace(
+  let projectMarkup = markup.replace(
     '<h1 class="modal-title" id="modal-title"></h1>',
     () => `<h1 class="modal-title" id="modal-title">${escapeHTML(project.title)}</h1>`
   );
+  if (project.intro) {
+    projectMarkup = projectMarkup.replace(
+      '<div class="modal-media-grid"',
+      match => `<div class="project-intro">${project.intro}</div>\n      ${match}`
+    );
+  }
   const page = `${projectHead}
 <style>
 .project-page {
@@ -106,6 +120,9 @@ for (const [id, project] of Object.entries(pdata)) {
   min-height: 100vh;
   background: var(--bg2);
 }
+.project-intro { max-width: 72ch; margin-bottom: 2rem; color: var(--grey-2); line-height: 1.65; }
+.project-intro p + p { margin-top: 0.55rem; }
+.project-intro a { color: var(--grey-1); }
 .project-page .modal-header { overflow-wrap: anywhere; }
 .project-page .modal-close { text-decoration: none; padding: 1rem 0.75rem; }
 .project-page .modal-body { overflow: visible !important; touch-action: auto; }
