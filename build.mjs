@@ -1,0 +1,137 @@
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
+
+const source = (await readFile('index.html', 'utf8')).replaceAll('\r\n', '\n');
+
+function between(start, end) {
+  const first = source.indexOf(start);
+  const last = source.indexOf(end, first + start.length);
+  if (first === -1 || last === -1) throw new Error(`Missing portfolio markers: ${start} / ${end}`);
+  return source.slice(first, last);
+}
+
+const dataSource = between('const MACARTHUR_BOOK_PAGES =', '/* ── MODAL ── */\n\nlet pageScrollY');
+const { pdata, MACARTHUR_BOOK_PAGES, yemaCanvaEmbed } = runInNewContext(
+  `${dataSource}\n({ pdata, MACARTHUR_BOOK_PAGES, yemaCanvaEmbed })`
+);
+const slugs = {
+  yemaMoon: 'yema-moon-boutique',
+  parislying: 'paris-is-lying',
+  alpinerae: 'the-alpine-rae',
+  greaterquiirylu: 'the-greater-quiirylu',
+  watchdesign: 'watch-design',
+  p1: 'macarthur',
+  p6: 'bag-packshot',
+  p7: 'overgrown',
+};
+const pages = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
+  id, slugs[id] || project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+]));
+if (Object.values(pages).some(slug => !slug) || new Set(Object.values(pages)).size !== Object.keys(pages).length) {
+  throw new Error('Project URLs must have unique, nonempty slugs.');
+}
+
+const popup = between('<!-- MODAL -->\n<div class="modal-overlay"', '\n<script>');
+const book = between('let macBookIndex = 0;', "document.addEventListener('keydown', e => {\n  const overlay");
+const render = between('function openModal(id) {', "  const overlay = document.getElementById('modal-overlay');\n  const modalBody")
+  .replace('function openModal(id)', 'function renderProject(id)')
+  .replace("    pdfFrame.src = '';", "    pdfFrame.removeAttribute('src');") + '}';
+
+const serialize = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+const escapeHTML = value => value.replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+
+const output = 'dist';
+await mkdir(`${output}/projects`, { recursive: true });
+await copyFile('portrait.jpg', `${output}/portrait.jpg`);
+
+const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
+  id, {
+    projectBook: Boolean(project.projectBook),
+    pdfEmbed: Boolean(project.pdfEmbed),
+    media: project.media.some(item => item.video) ? [{ video: true }] : [],
+  },
+]));
+const homepage = source
+  .replace(popup, '')
+  .replace(dataSource, () => `const pdata = ${serialize(homepageData)};\nconst yemaCanvaEmbed = ${serialize(yemaCanvaEmbed)};\n\n`)
+  .replace(between('let macBookIndex = 0;', '/* ── PDF MODAL ── */\nconst pdfLinks'), () => `
+const projectURLs = ${serialize(pages)};
+function openProject(id) {
+  if (Object.hasOwn(projectURLs, id)) window.location.assign('/projects/' + projectURLs[id] + '/');
+}
+
+`)
+  .replaceAll("  if (!document.getElementById('modal-overlay').classList.contains('active')) ", '  ')
+  .replace('  else closeModal();\n', '')
+  .replaceAll('openModal', 'openProject')
+  .replace('    Mobile support is still being improved, and some navigation features may not work as intended.\n', '    Tap a project to open its own page.\n')
+  .replace('<strong>For the best experience, please view this portfolio on a desktop or laptop.</strong>', '<strong>Explore the portfolio on any screen.</strong>')
+  .replace("    if (!project) return;\n", `    if (!project) return;
+
+    const view = card.querySelector('button.view-btn');
+    if (view) {
+      const link = document.createElement('a');
+      link.className = view.className;
+      link.textContent = view.textContent;
+      link.href = '/projects/' + projectURLs[projectId] + '/';
+      link.style.textDecoration = 'none';
+      link.addEventListener('click', event => event.stopPropagation());
+      view.replaceWith(link);
+    }
+`);
+await writeFile(`${output}/index.html`, homepage);
+
+const head = between('<!DOCTYPE html>', '</head>');
+const markup = popup
+  .replace('<!-- MODAL -->\n<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">\n  <div class="modal" id="modal">', '<main class="project-page">')
+  .replace('<h2 class="modal-title" id="modal-title"></h2>', '<h1 class="modal-title" id="modal-title"></h1>')
+  .replace('<button class="modal-close" id="modal-close-btn" onclick="closeModal()">✕ CLOSE</button>', '<a href="/#projects" class="modal-close" id="modal-close-btn">‹ ALL PROJECTS</a>')
+  .replace(/  <\/div>\n<\/div>\n*$/, '</main>\n');
+
+for (const [id, project] of Object.entries(pdata)) {
+  const slug = pages[id];
+  const projectHead = head.replace(/<title>.*<\/title>/, () => `<title>${escapeHTML(project.title)} | Jen Chau</title>`);
+  const projectMarkup = markup.replace(
+    '<h1 class="modal-title" id="modal-title"></h1>',
+    () => `<h1 class="modal-title" id="modal-title">${escapeHTML(project.title)}</h1>`
+  );
+  const page = `${projectHead}
+<style>
+.project-page {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg2);
+}
+.project-page .modal-header { overflow-wrap: anywhere; }
+.project-page .modal-close { text-decoration: none; padding: 1rem 0.75rem; }
+.project-page .modal-body { overflow: visible !important; touch-action: auto; }
+.project-page .modal-info > * { min-width: 0; }
+.project-page .modal-body iframe { max-width: 100%; }
+</style>
+</head>
+<body>
+${projectMarkup}
+<script>
+const pdata = ${serialize({ [id]: project })};
+const MACARTHUR_BOOK_PAGES = ${serialize(project.projectBook ? MACARTHUR_BOOK_PAGES : [])};
+${book}
+${render}
+renderProject(${serialize(id)});
+if (MACARTHUR_BOOK_PAGES.length) {
+  document.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') setMacBookPage(macBookIndex - 1);
+    if (event.key === 'ArrowRight') setMacBookPage(macBookIndex + 1);
+  });
+}
+</script>
+</body>
+</html>
+`;
+  await mkdir(`${output}/projects/${slug}`, { recursive: true });
+  await writeFile(`${output}/projects/${slug}/index.html`, page);
+}
+console.log(`Built homepage and ${Object.keys(pages).length} project pages.`);
