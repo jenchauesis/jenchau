@@ -13,7 +13,20 @@
  .tech-group{margin:30px 0 42px}.tech-head{display:flex;justify-content:space-between;gap:18px;align-items:baseline;margin-bottom:14px}.tech-head p{font-size:.83rem;color:var(--muted);margin:0}.tech-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tech-plate{display:block;background:var(--surface);border:1px solid var(--line);text-decoration:none;overflow:hidden}.tech-plate img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f6f5f0}.tech-plate span{display:block;padding:10px 12px;color:var(--muted);font-size:.78rem}.tech-plate b{display:block;color:var(--paper);font-size:.9rem}.tech-plate:hover{border-color:var(--violet)}@media(max-width:740px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-head{display:block}.tech-head p{margin-top:6px}}@media print{.tech-group{break-inside:avoid}.tech-plate{break-inside:avoid}} 
 .hero{grid-template-columns:minmax(360px,.72fr) minmax(0,1.28fr)}.hero-text{padding-right:24px}.hero h1{font-size:clamp(3.4rem,7vw,7.3rem)}.hero-art{min-height:540px}.hero-art img{object-fit:cover;object-position:53% center}.hero-art:after{background:linear-gradient(90deg,var(--ink),transparent 12%),linear-gradient(0deg,rgba(14,14,16,.55),transparent 25%)}
 .character-showcase{display:grid;gap:24px}.character-showcase .character{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center}.character-shot{display:block;height:100%;background:#151518}.character-showcase .character img{width:100%;height:100%;aspect-ratio:1.4;object-fit:contain}.character-showcase .character .body{padding:clamp(21px,3vw,35px)}.alternate-shots{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.alternate-shots a{display:block;background:var(--surface);border:1px solid var(--line);text-decoration:none}.alternate-shots img{height:clamp(240px,40vw,550px);width:100%;object-fit:contain;background:#131316}.alternate-shots span,.turnaround span{display:block;font-size:.8rem;color:var(--muted);padding:8px 12px}.turnaround{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}.turnaround a{background:#eceae6;text-decoration:none;overflow:hidden}.turnaround img{border:none}.turnaround span{background:var(--surface);text-align:center;padding:7px 2px}.turnaround .sheet-link{grid-column:1/-1;color:var(--muted);background:transparent;text-decoration:underline;font-size:.79rem;padding:8px 0}@media(max-width:920px){.hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.hero-art{min-height:430px}.character-showcase .character{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}@media(max-width:700px){.hero h1{font-size:clamp(3.3rem,12vw,6rem)}.hero-art{min-height:0;aspect-ratio:1.4}.hero-art:after{background:linear-gradient(0deg,#0e0e1066,transparent 30%)}.character-showcase .character{display:flex}.character-showcase .character img{height:auto}.alternate-shots{grid-template-columns:1fr}.alternate-shots img{height:auto;max-height:660px}.character-shot{width:100%}} @media print{.character-showcase .character{break-inside:avoid}.alternate-shots{break-inside:avoid}.hero-art{min-height:0}}
-.source-gallery{border:1px solid var(--line);background:var(--surface);padding:18px}.source-gallery summary{cursor:pointer;font-weight:600;color:var(--violet)}.source-gallery summary:hover{color:var(--paper)}@media print{.source-gallery{display:none}}</style>
+.source-gallery{border:1px solid var(--line);background:var(--surface);padding:18px}.source-gallery summary{cursor:pointer;font-weight:600;color:var(--violet)}.source-gallery summary:hover{color:var(--paper)}@media print{.source-gallery{display:none}}
+/* CHROMANOISE — compact, playable resource/rhythm encounter */
+.signal-demo{--sd-bg:#111114;--sd-panel:#1a191e;--sd-border:#3e394b;--sd-accent:#c6acf9;--sd-blue:#a1d7e8;margin:26px 0;background:var(--sd-bg);border:1px solid #716186;padding:clamp(18px,3vw,30px);isolation:isolate;overflow:hidden}
+.signal-demo [hidden]{display:none!important}.signal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:23px}.signal-heading h3{font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:-.04em}.signal-heading p{color:var(--muted);font-size:.95rem;margin:9px 0 0;max-width:65ch}.signal-heading .kicker{color:var(--sd-accent);margin-bottom:6px}.signal-demo button{cursor:pointer;font:inherit;line-height:1.35;transition:background .15s,border-color .15s,transform .15s}.signal-demo button:active:not(:disabled){transform:translateY(1px)}.signal-demo button:disabled{opacity:.46;cursor:not-allowed}.signal-reset,.signal-back{background:transparent;border:1px solid #716d78;color:var(--paper);padding:10px 16px;white-space:nowrap;font-size:.86rem!important}.signal-reset:hover,.signal-back:hover{border-color:var(--sd-accent);background:#ffffff09}
+.signal-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.signal-inventory,.signal-objective{background:var(--sd-panel);border:1px solid var(--sd-border);padding:16px 18px}.signal-stat{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.82rem;color:var(--muted)}.signal-stat strong{font-size:1.12rem;color:var(--paper);font-variant-numeric:tabular-nums}.signal-discs{display:flex;gap:12px;align-items:center;padding-top:13px}.signal-cd{width:48px;height:48px;flex:0 0 48px;border-radius:50%;position:relative;background:conic-gradient(from 10deg,#e9e5eb,#c4a7ea,#98cbd3,#e9e6b8,#b9a2d8,#f5f0f7);border:1px solid #e9e6ee;box-shadow:inset 0 0 0 3px #ffffff35,0 0 12px #be9cf12d}.signal-cd::before{content:'';position:absolute;inset:7px;border:1px solid #ffffff5e;border-radius:50%}.signal-cd::after{content:'';position:absolute;inset:18px;border-radius:50%;background:#1a191e;border:1px solid #dcdae4}.signal-cd.is-spent{background:#36353a;box-shadow:none;border:1px dashed #79747e;opacity:.45}.signal-cd.is-spent::before{inset:22px 4px;border:0;border-top:2px solid #b1abb5;border-radius:0;transform:rotate(-45deg)}.signal-cd.is-spent::after{background:#45434a;border-color:#55525d}
+.signal-progress{height:8px;background:#3a3841;margin:14px 0 8px;overflow:hidden}.signal-progress i{display:block;width:0%;height:100%;background:linear-gradient(90deg,var(--sd-accent),var(--sd-blue));transition:width .3s}.signal-objective p{font-size:.78rem;color:var(--muted);margin:0}
+.signal-route{list-style:none;margin:14px 0;padding:19px 8px;background:radial-gradient(ellipse at center,#292631 0%,#131216 70%);border:1px solid var(--sd-border);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.signal-relay{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center;color:var(--muted)}.signal-relay:not(:last-child)::after{content:'';position:absolute;left:calc(50% + 34px);right:calc(-50% + 26px);top:31px;border-top:2px dashed #65616b;z-index:0}.signal-relay.is-done:not(:last-child)::after{border-top:2px solid var(--sd-accent);box-shadow:0 0 9px #b69dfa70}.signal-node{width:64px;height:64px;border-radius:50%;border:1px solid #6c6773;background:#212026;display:flex;align-items:center;justify-content:center;gap:3px;position:relative;z-index:1;box-shadow:inset 0 0 0 5px #2c2a31}.signal-node span{width:3px;height:18px;background:#726e7a;display:block;border-radius:3px}.signal-node span:nth-child(2),.signal-node span:nth-child(4){height:27px}.signal-node span:nth-child(3){height:38px}.signal-relay b{font-size:.85rem;color:var(--paper);margin-top:3px}.signal-relay small{font-size:.68rem;color:var(--muted)}.signal-relay.is-active .signal-node{border:2px solid var(--sd-accent);box-shadow:0 0 18px #bda4f44d,inset 0 0 0 4px #373041}.signal-relay.is-active .signal-node span{background:var(--sd-accent)}.signal-relay.is-active small{color:var(--sd-accent);font-weight:bold}.signal-relay.is-done .signal-node{border-color:var(--sd-blue);background:#29323a;box-shadow:0 0 22px #94d9f14d,inset 0 0 0 4px #394450}.signal-relay.is-done .signal-node span{background:var(--sd-blue)}.signal-relay.is-done small{color:var(--sd-blue);font-weight:bold}
+.signal-play{padding:19px 0 0}.signal-play h4{font-size:1.17rem;line-height:1.2;letter-spacing:-.02em}.signal-instruction{font-size:.88rem;color:var(--muted);margin:7px 0 12px;max-width:70ch}.signal-instruction strong{color:var(--paper)}.signal-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.signal-choice{background:var(--sd-panel);border:1px solid #5b5468;text-align:left;padding:15px 16px;color:var(--muted);display:flex;flex-direction:column;gap:8px;font-size:.82rem!important;min-height:94px}.signal-choice-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--paper);font-size:1rem;font-weight:800;flex-wrap:wrap}.signal-choice .signal-cost{border:1px solid #766e83;padding:3px 6px;color:#e6dee9;font-size:.66rem;font-weight:600;white-space:nowrap}.signal-throw{border-color:#a88ad0;background:#211b2d}.signal-throw .signal-cost{color:#f0d5f8;border-color:#9e7ab8}.signal-tune{border-color:#7098ad;background:#18262b}.signal-tune .signal-cost{color:var(--sd-blue);border-color:#5d899d}.signal-throw:hover{background:#30253f;border-color:var(--sd-accent)}.signal-tune:hover{background:#24383f;border-color:var(--sd-blue)}
+.signal-tune-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.signal-lock-count{font-size:.78rem;color:var(--sd-blue);border:1px solid #547a8d;background:#19272d;padding:6px 9px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}.signal-track{height:56px;border:1px solid #696471;background:repeating-linear-gradient(90deg,#27252d 0%,#27252d calc(10% - 1px),#403d46 calc(10% - 1px),#403d46 10%);position:relative;overflow:hidden;margin-top:4px}.signal-beat-zone{height:100%;background:#a98ae263;border:2px solid var(--sd-accent);position:absolute;left:28%;width:32%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #b496ec60}.signal-beat-zone span{color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.06em;white-space:nowrap}.signal-marker{position:absolute;top:0;bottom:0;left:0%;width:4px;border:1px solid #fff;background:#fff;box-shadow:0 0 12px white;transform:translateX(-50%);pointer-events:none}.signal-marker.on-zone{background:#fff;box-shadow:0 0 20px 5px #d9c4ff}.signal-track.is-locked{border-color:var(--sd-blue)}.signal-track-labels{display:flex;justify-content:space-between;gap:8px;font-size:.7rem;color:var(--muted);margin:4px 0 13px}.signal-tune-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.signal-hit{background:var(--sd-accent);color:#101014;border:1px solid var(--sd-accent);padding:11px 20px;font-weight:800!important;min-height:44px}.signal-hit:hover{background:#ded0fb}.signal-hit span{font-size:.73rem;font-weight:600}.signal-assist{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.75rem;cursor:pointer;line-height:1.2}.signal-assist input{accent-color:var(--sd-accent);width:17px;height:17px}
+.signal-feedback{margin:12px 0 0;border-left:3px solid #6d657a;padding:9px 12px;background:#1a191e;color:#ddd8e4;font-size:.84rem;min-height:41px}.signal-feedback.good{border-color:var(--sd-blue);color:#e2f7fd;background:#1a2a31}.signal-feedback.miss{border-color:#e1ae85;color:#ffe0bf;background:#2b231e}.signal-finish{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#211c30,#17252a);border:1px solid #728a9e;padding:16px}.signal-finish-symbol{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:1px solid var(--sd-blue);border-radius:50%;font-size:1.25rem;color:var(--sd-blue)}.signal-finish p{font-size:.86rem;color:#dedce6;margin:5px 0 0}.signal-finish .signal-reset{margin-left:auto}
+@media(max-width:700px){.signal-heading{gap:8px}.signal-heading p{font-size:.85rem}.signal-heading .kicker{font-size:.67rem}.signal-hud{gap:8px}.signal-inventory,.signal-objective{padding:11px}.signal-stat{font-size:.69rem;flex-wrap:wrap;gap:1px}.signal-stat strong{font-size:1rem}.signal-cd{width:33px;height:33px;flex-basis:33px}.signal-cd::before{inset:5px}.signal-cd::after{inset:12px}.signal-cd.is-spent::before{inset:15px 3px}.signal-discs{gap:6px;padding-top:10px}.signal-objective p{font-size:.68rem}.signal-route{padding:13px 5px}.signal-node{width:53px;height:53px}.signal-node span:nth-child(3){height:30px}.signal-node span:nth-child(2),.signal-node span:nth-child(4){height:23px}.signal-relay:not(:last-child)::after{top:26px;left:calc(50% + 28px);right:calc(-50% + 20px)}.signal-relay small{font-size:.62rem}.signal-choice-grid{grid-template-columns:1fr;gap:8px}.signal-choice{min-height:0}.signal-tune-controls{align-items:stretch}.signal-hit{flex:1;min-width:120px}.signal-back{font-size:.76rem!important}.signal-assist{width:100%;min-height:30px}.signal-finish{flex-wrap:wrap}.signal-finish .signal-reset{margin-left:0}}
+@media(max-width:370px){.signal-hud{grid-template-columns:1fr}.signal-inventory{display:flex;justify-content:space-between;align-items:center;gap:6px}.signal-discs{padding-top:0}.signal-heading .signal-reset{padding:8px}.signal-node{width:46px;height:46px}.signal-relay:not(:last-child)::after{top:23px;left:calc(50% + 24px);right:calc(-50% + 16px)}}
+@media print{.signal-demo{display:none}}
+</style>
 </head>
 <body>
 <header class="top"><a class="wordmark" href="#top">CHROMA<b>NOISE</b></a><nav class="nav" aria-label="Document sections"><a href="#concept">Concept</a><a href="#characters">Characters</a><a href="#story">Story</a><a href="#combat">Gameplay</a><a href="#visual">Visual & UI</a><a href="#breakdown">3D Studies</a><a href="#gallery">Gallery</a><a href="#roadmap">Roadmap</a></nav><a class="back" href="/#game-work">← Portfolio</a></header>
@@ -46,7 +59,75 @@
 <article class="panel"><span class="tag canon">Established cost</span><h3>One disc = one song</h3><p>A committed CD throw consumes the original recording permanently. Do not introduce a returning CD or infinite copies in the core concept; that would erase Iris's dilemma.</p><span class="tag proposal">Proposed rules</span><ul><li>Quick throw: aim and release on any beat; limited impact.</li><li>On-beat throw: same recording cost, stronger stun and a longer coloured trail; timing is a bonus.</li><li>Charged resonance: hold aim for an additional beat; wide fictional sound pulse, one selected record consumed.</li><li>Dodge, sprint, vault, concealment and device interactions cost no recordings. Non-combat routes remain viable.</li><li>Each distinct disc is catalogued by title, waveform and colour. Pick up newly discovered originals, not automatic ammo refills.</li></ul></article>
 <article class="panel"><span class="tag proposal">Encounter design</span><h3>Read the enemy, not just the beat</h3><ul><li><strong>Mutes:</strong> basic suppression drones; react to aim and sound cues.</li><li><strong>Echo Wardens:</strong> shielding units with visible vulnerable windows, readable without listening.</li><li><strong>Null Relay:</strong> environmental objective with a pulse-synchronised opening; disable via CD or activate two manual terminals.</li><li><strong>Failure:</strong> restart at an encounter checkpoint with its initial inventory; no irreversible loss from failed attempts.</li><li><strong>Accessibility:</strong> timing assist, wider windows, visual/haptic beat cues, subtitles and adjustable effects; shape and text duplicate colour signals.</li></ul></article>
 </div>
-<div class="demobox" aria-labelledby="demo-title"><div><div class="kicker">Interactive design demonstration · not gameplay footage</div><h3 id="demo-title">Would you spend the last song?</h3><p class="sub">Try an abstract encounter. Three discs remain. A charged throw restores a node immediately, or bypass the relay without burning a song.</p><div class="disc-row" aria-label="Available recordings"><div class="disc"></div><div class="disc"></div><div class="disc"></div></div><div class="actions"><button class="btn primary" id="throw">Spend recording</button><button class="btn" id="bypass">Bypass relay</button><button class="btn" id="reset">Reset</button></div></div><div class="demo-status" aria-live="polite"><div class="stat"><span>Recordings preserved</span><strong id="remaining">3 / 3</strong></div><div class="stat"><span>Nodes restored</span><strong id="restored">0 / 3</strong></div><div class="meter"><i id="meter"></i></div><p id="message">Three songs are still in your custody.</p></div></div>
+<section class="signal-demo" id="signal-demo" aria-labelledby="demo-title">
+  <header class="signal-heading">
+    <div>
+      <div class="kicker">Playable concept prototype · about 1 minute</div>
+      <h3 id="demo-title">Would you spend the last song?</h3>
+      <p>Restore three silent relays as Iris. The city needs music — but every CD you throw destroys an irreplaceable recording.</p>
+    </div>
+    <button class="signal-reset" type="button" id="signal-reset">Restart</button>
+  </header>
+  <div class="signal-hud">
+    <div class="signal-inventory">
+      <div class="signal-stat"><span>Recordings remaining</span><strong id="signal-songs">3 / 3</strong></div>
+      <div class="signal-discs" aria-label="3 recordings remaining">
+        <span class="signal-cd" aria-hidden="true"></span><span class="signal-cd" aria-hidden="true"></span><span class="signal-cd" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="signal-objective">
+      <div class="signal-stat"><span>Relays restored</span><strong id="signal-progress-count">0 / 3</strong></div>
+      <div class="signal-progress" id="signal-progress" role="progressbar" aria-label="Relays restored" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i></i></div>
+      <p>Goal: restore all three with as many songs left as possible.</p>
+    </div>
+  </div>
+  <ol class="signal-route" aria-label="Relay route">
+    <li class="signal-relay is-active" data-signal-relay="0" aria-current="step">
+      <div class="signal-node" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><b>Relay 01</b><small>Ready</small>
+    </li>
+    <li class="signal-relay" data-signal-relay="1">
+      <div class="signal-node" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><b>Relay 02</b><small>Locked</small>
+    </li>
+    <li class="signal-relay" data-signal-relay="2">
+      <div class="signal-node" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><b>Relay 03</b><small>Locked</small>
+    </li>
+  </ol>
+  <div class="signal-play">
+    <div id="signal-choices">
+      <h4 id="signal-current-title">Relay 01 · Choose a route</h4>
+      <p class="signal-instruction">Choose a quick attack or keep the recording by tuning the relay's two frequency locks.</p>
+      <div class="signal-choice-grid">
+        <button type="button" class="signal-choice signal-throw" id="signal-throw">
+          <span class="signal-choice-top"><span>Throw a CD</span><span class="signal-cost">−1 recording</span></span>
+          <span>Restore the relay instantly. The original song is lost forever.</span>
+        </button>
+        <button type="button" class="signal-choice signal-tune" id="signal-tune">
+          <span class="signal-choice-top"><span>Tune the relay</span><span class="signal-cost">No recording cost</span></span>
+          <span>Hit two timing windows. Save the song, but take the slower route.</span>
+        </button>
+      </div>
+    </div>
+    <div id="signal-tuning" hidden>
+      <div class="signal-tune-head"><div><h4 id="signal-tune-title">Tune relay 01</h4><p class="signal-instruction">Tap <strong>Hit the beat</strong> when the moving marker is inside the highlighted zone. Hit two beats to restore the relay.</p></div><div class="signal-lock-count" id="signal-locks">0 / 2 hits</div></div>
+      <div class="signal-track" id="signal-track" aria-hidden="true">
+        <div class="signal-beat-zone" id="signal-zone"><span>HIT ZONE</span></div>
+        <div class="signal-marker" id="signal-marker"></div>
+      </div>
+      <div class="signal-track-labels"><span>Follow the moving marker</span><span>Tap inside the zone</span></div>
+      <div class="signal-tune-controls">
+        <button type="button" class="signal-hit" id="signal-hit">Hit the beat <span>· Space</span></button>
+        <button type="button" class="signal-back" id="signal-back">Back to choices</button>
+        <label class="signal-assist"><input type="checkbox" id="signal-assist"> Timing assist (slower + wider zone)</label>
+      </div>
+    </div>
+    <div class="signal-finish" id="signal-finish" hidden>
+      <div class="signal-finish-symbol" aria-hidden="true">✓</div>
+      <div><h4 id="signal-end-title">Signal restored!</h4><p id="signal-end-text"></p></div>
+      <button class="signal-reset" type="button" id="signal-replay">Play again</button>
+    </div>
+    <p class="signal-feedback" id="signal-feedback" role="status" aria-live="polite">Start at Relay 01. Both routes work — you decide what to sacrifice.</p>
+  </div>
+</section>
 <div class="detail"><article class="panel"><h3>Proposed progression</h3><p>Unlock tools through rescued archives: recovery route access, aim assistance and better rhythm feedback. No meaningless damage grind. Library capacity and distinct recording history communicate progress.</p></article><article class="panel"><h3>First playable scope</h3><p>5–8 minutes: enter the Dome, learn movement, resolve one relay encounter, decide whether to spend a disc, restore a colour node, reach a short ending. One character, one arena, one enemy type, one branching objective.</p></article></div></div></section>
 
 <section class="section" id="visual"><div class="wrap"><div class="section-head"><div><div class="kicker">Art direction</div><h2>Colour follows sound.</h2></div><p class="sub">Established: grey world, chromatic characters and music. Proposed: controlled palette rules, readable UI vocabulary, varied environments and visual effects.</p></div>
@@ -72,12 +153,105 @@
 <footer class="footer"><div class="wrap"><div><b>CHROMANOISE · Jen Chau</b><p>GOBELINS Paris — AGATA, character design coursework, 2026. Original concept and character designs: Jen Chau. Established story and traits are sourced from the supplied moodboard and character presentation (pages 1–4). Game systems, narrative expansion, UI and production scope are proposed design explorations; no playable game is claimed. Week 3 brief: genre, universe, aesthetic reference, POV, and character identity. Moodboard third-party reference imagery is not republished here.</p></div><a class="footlink" href="/#game-work">Back to selected work →</a></div></footer>
 <script>
 (function(){
- const discs=[...document.querySelectorAll('.disc')], total=discs.length;let remaining=total, restored=0;
- const throwBtn=document.getElementById('throw'), bypass=document.getElementById('bypass'), status=document.getElementById('message');
- function refresh(){discs.forEach((d,i)=>d.classList.toggle('spent',i>=remaining));document.getElementById('remaining').textContent=remaining+' / '+total;document.getElementById('restored').textContent=restored+' / '+total;document.getElementById('meter').style.width=100*restored/total+'%';throwBtn.disabled=remaining===0||restored===total;bypass.disabled=restored===total;[throwBtn,bypass].forEach(b=>b.style.opacity=b.disabled?'.45':'1')}
- throwBtn.addEventListener('click',()=>{if(remaining&&restored<total){remaining--;restored++;status.textContent='A node lights up. One original recording has been lost.';refresh()}});
- bypass.addEventListener('click',()=>{if(restored<total){restored++;status.textContent='Manual route completed. The node is restored without sacrificing a recording.';refresh()}});
- document.getElementById('reset').addEventListener('click',()=>{remaining=total;restored=0;status.textContent='Three songs are still in your custody.';refresh()});refresh();
+
+ /* Interactive demo: three relays, two genuinely different methods. */
+ const demo=document.getElementById('signal-demo');
+ if(demo){
+   const byId=id=>document.getElementById(id);
+   const discs=[...demo.querySelectorAll('.signal-cd')];
+   const relays=[...demo.querySelectorAll('[data-signal-relay]')];
+   const total=relays.length;
+   const choices=byId('signal-choices'), tuning=byId('signal-tuning'), finish=byId('signal-finish');
+   const throwBtn=byId('signal-throw'), tuneBtn=byId('signal-tune'), hitBtn=byId('signal-hit');
+   const assist=byId('signal-assist'), marker=byId('signal-marker'), zone=byId('signal-zone'), track=byId('signal-track');
+   const feedback=byId('signal-feedback');
+   let remaining=total, restored=0, methods=[], mode='choose', hits=0, started=0, raf=0, lastAttempt=-Infinity;
+   const number=i=>String(i+1).padStart(2,'0');
+   const say=(s,kind='')=>{feedback.textContent=s;feedback.className='signal-feedback'+(kind?' '+kind:'')};
+   const focus=el=>{try{el.focus({preventScroll:true})}catch{el.focus()}};
+   function stopClock(){if(raf)cancelAnimationFrame(raf);raf=0}
+   function params(){
+     const width=assist.checked?.48:[.34,.29,.25][Math.min(restored,2)];
+     const center=hits===0?.43:.67;
+     return {left:center-width/2,right:center+width/2,duration:assist.checked?3200:[2400,2150,1950][Math.min(restored,2)]};
+   }
+   function position(now){
+     const {duration}=params();return Math.max(0,((now-started)%duration)/duration);
+   }
+   function paint(now){
+     const p=position(now), z=params();
+     marker.style.left=(p*100)+'%';
+     marker.classList.toggle('on-zone',p>=z.left&&p<=z.right);
+   }
+   function clock(now){if(mode!=='tune'){raf=0;return}paint(now);raf=requestAnimationFrame(clock)}
+   function startClock(){
+     stopClock();const z=params();zone.style.left=(z.left*100)+'%';zone.style.width=((z.right-z.left)*100)+'%';
+     started=performance.now();lastAttempt=-Infinity;paint(started);raf=requestAnimationFrame(clock);
+   }
+   function refresh(){
+     discs.forEach((d,i)=>d.classList.toggle('is-spent',i>=remaining));
+     demo.querySelector('.signal-discs').setAttribute('aria-label',remaining+' recording'+(remaining===1?'':'s')+' remaining');
+     byId('signal-songs').textContent=remaining+' / '+total;
+     byId('signal-progress-count').textContent=restored+' / '+total;
+     const bar=byId('signal-progress');bar.setAttribute('aria-valuenow',String(restored));bar.querySelector('i').style.width=(100*restored/total)+'%';
+     relays.forEach((el,i)=>{
+       const done=i<restored, active=i===restored&&mode!=='end';
+       el.classList.toggle('is-done',done);el.classList.toggle('is-active',active);
+       if(active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+       el.querySelector('small').textContent=done?(methods[i]==='throw'?'Restored · CD used':'Restored · song saved'):(active?'Ready':'Locked');
+     });
+     choices.hidden=mode!=='choose';tuning.hidden=mode!=='tune';finish.hidden=mode!=='end';
+     throwBtn.disabled=remaining===0||restored===total;
+     if(mode!=='end'){
+       byId('signal-current-title').textContent='Relay '+number(restored)+' · Choose a route';
+       byId('signal-tune-title').textContent='Tune relay '+number(restored);
+       byId('signal-locks').textContent=hits+' / 2 hits';
+     }else{
+       byId('signal-end-title').textContent='Signal restored · '+remaining+'/'+total+' recordings saved';
+       byId('signal-end-text').textContent=remaining===total?'All three relays are restored, and every original recording survived.':remaining===0?'All three relays are restored, but no original recording survived. Can you save the music and the memories?':'The city can hear again. '+remaining+' original recording'+(remaining===1?' remains':'s remain')+'; '+(total-remaining)+' '+(total-remaining===1?'was':'were')+' sacrificed to restore the signal.';
+     }
+   }
+   function restore(method){
+     if(restored>=total||mode==='end')return;
+     if(method==='throw'&&remaining===0)return;
+     stopClock();const n=number(restored);
+     if(method==='throw')remaining--;
+     methods.push(method);restored++;hits=0;mode=restored===total?'end':'choose';
+     refresh();
+     say('Relay '+n+' restored. '+(method==='throw'?'One original recording was sacrificed.':'Both locks tuned — no recording lost.')+(mode==='end'?' Mission complete.':' Relay '+number(restored)+' is ready.'),'good');
+     focus(mode==='end'?byId('signal-replay'):remaining===0?tuneBtn:throwBtn);
+   }
+   function beginTune(){
+     if(mode!=='choose'||restored>=total)return;
+     mode='tune';hits=0;refresh();startClock();
+     say('Hit the beat twice. Misses do not cost a CD.');focus(hitBtn);
+   }
+   function tap(){
+     if(mode!=='tune')return;
+     const now=performance.now();if(now-lastAttempt<320)return;lastAttempt=now;
+     const p=position(now), z=params();
+     if(p>=z.left&&p<=z.right){
+       hits++;if(hits===2){restore('tune');return}
+       refresh();say('Perfect! One lock tuned. Hit the next window.','good');startClock();
+     }else{say('Missed that window — wait for the marker to enter the purple zone, then tap again. No song lost.','miss')}
+   }
+   function reset(){
+     stopClock();remaining=total;restored=0;methods=[];mode='choose';hits=0;lastAttempt=-Infinity;refresh();
+     say('Start at Relay 01. Both routes work — you decide what to sacrifice.');
+   }
+   throwBtn.addEventListener('click',()=>{if(mode==='choose')restore('throw')});
+   tuneBtn.addEventListener('click',beginTune);
+   hitBtn.addEventListener('click',tap);
+   byId('signal-back').addEventListener('click',()=>{stopClock();mode='choose';hits=0;refresh();say('Tuning cancelled. No records used. Choose a route.');focus(tuneBtn)});
+   byId('signal-reset').addEventListener('click',()=>{reset();focus(throwBtn)});
+   byId('signal-replay').addEventListener('click',()=>{reset();focus(throwBtn)});
+   assist.checked=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   assist.addEventListener('change',()=>{if(mode==='tune'){startClock();say(assist.checked?'Timing assist enabled: the hit zone is wider and the marker is slower.':'Normal timing restored. Hit inside the purple zone.');focus(hitBtn)}});
+   demo.addEventListener('keydown',e=>{
+     if(mode==='tune'&&e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,textarea,select,a')){e.preventDefault();tap()}
+   });
+   reset();
+ }
  const tasks=[...document.querySelectorAll('[data-task]')], key='chromanoise-roadmap-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
  function progress(){document.getElementById('progress-label').textContent=tasks.filter(t=>t.checked).length+' / '+tasks.length;try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(tasks.map(t=>[t.dataset.task,t.checked]))))}catch{}}
  tasks.forEach(t=>{t.checked=Boolean(saved[t.dataset.task]);t.addEventListener('change',progress)});document.getElementById('clear-checks').addEventListener('click',()=>{tasks.forEach(t=>t.checked=false);progress()});progress();
