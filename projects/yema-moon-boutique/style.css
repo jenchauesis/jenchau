@@ -10,3 +10,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.top,.actions,.footer .btn{display:none}.wrap,.hero{width:100%}.section{padding:25px 0}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .catalog-entry .detail-link{display:inline-block;margin-top:5px;color:var(--gold);text-decoration:underline;text-underline-offset:3px}.catalog-entry .detail-link:focus-visible{outline-color:var(--gold)}
 @media(max-width:700px){.hero-visual img{aspect-ratio:1.25;object-position:58% center}}
+/* Final-film stills and original project-book previews keep their uncropped proportions. */
+.plate.source-preview{max-width:596px;justify-self:start}.plate.source-preview img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
