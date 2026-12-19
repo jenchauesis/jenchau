@@ -48,11 +48,14 @@ const escapeHTML = value => value.replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
+const chromanoiseCard = "      <a class=\"game-coming-card reveal paris-project-card yema-project-card chromanoise-card\" href=\"/projects/chromanoise/\" aria-label=\"View CHROMANOISE game design document\" style=\"display:block\">\n        <div class=\"game-drive-crop\">\n          <img class=\"yema-cover\" src=\"/projects/chromanoise/assets/iris.webp\" alt=\"\" loading=\"lazy\" style=\"object-position:50% 45%\">\n        </div>\n        <div class=\"paris-video-shade\"></div>\n        <div class=\"paris-project-label\">\n          <span>CHARACTER DESIGN · GAME DESIGN DOCUMENT · GOBELINS 2026</span>\n          <h3>CHROMANOISE</h3>\n          <p>In a monochrome world where music is a crime, three rebels protect the last recorded sounds.</p>\n          <span class=\"paris-open-label\">VIEW GDD ↗</span>\n        </div>\n      </a>\n";
+
 const output = 'dist';
 await mkdir(`${output}/projects`, { recursive: true });
 await copyFile('portrait.jpg', `${output}/portrait.jpg`);
 await copyFile('projects/filters.js', `${output}/project-filters.js`);
 await cp('projects/media', `${output}/assets/unassigned`, { recursive: true });
+await cp('projects/chromanoise', `${output}/projects/chromanoise`, { recursive: true });
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
   id, {
@@ -97,7 +100,7 @@ body { overflow-x: clip; }
   .work-browser .category-btn { flex: 0 0 auto; }
 }
 </style></head>`)
-  .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => unassignedCard + match)
+  .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => chromanoiseCard + unassignedCard + match)
   .replace(dataSource, () => `const pdata = ${serialize(homepageData)};\nconst yemaCanvaEmbed = ${serialize(yemaCanvaEmbed)};\n\n`)
   .replace(between('let macBookIndex = 0;', '/* ── PDF MODAL ── */\nconst pdfLinks'), () => `
 const projectURLs = ${serialize(pages)};
@@ -186,4 +189,4 @@ if (MACARTHUR_BOOK_PAGES.length) {
   await mkdir(`${output}/projects/${slug}`, { recursive: true });
   await writeFile(`${output}/projects/${slug}/index.html`, page);
 }
-console.log(`Built homepage and ${Object.keys(pages).length} project pages.`);
+console.log(`Built homepage and ${Object.keys(pages).length + 1} project pages.`);
