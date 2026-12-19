@@ -54,16 +54,16 @@ export const unassigned = {
   ],
 };
 
-export const unassignedCard = `      <a class="game-coming-card reveal paris-project-card yema-project-card unassigned-card" href="${projectURL}" aria-label="View The Unassigned project" style="display:block">
+export const unassignedCard = `      <a class="game-coming-card reveal paris-project-card yema-project-card unassigned-card" href="${projectURL}" aria-label="View The Unassigned worldbuilding and game design document" style="display:block">
         <div class="game-drive-crop">
           <img class="yema-cover" src="${cover}" alt="" loading="lazy" style="object-position:50% 52%">
         </div>
         <div class="paris-video-shade"></div>
         <div class="paris-project-label">
-          <span>WORLDBUILDING · UNREAL ENGINE 5 · 2026</span>
+          <span>WORLDBUILDING · GAME DESIGN DOCUMENT · 2026</span>
           <h3>THE UNASSIGNED</h3>
           <p>A playable dark fairy tale set in an underwater kingdom where every creature must have a purpose.</p>
-          <span class="paris-open-label">VIEW PROJECT ↗</span>
+          <span class="paris-open-label">VIEW GDD ↗</span>
         </div>
       </a>
 

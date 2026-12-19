@@ -56,6 +56,7 @@ await copyFile('portrait.jpg', `${output}/portrait.jpg`);
 await copyFile('projects/filters.js', `${output}/project-filters.js`);
 await cp('projects/media', `${output}/assets/unassigned`, { recursive: true });
 await cp('projects/chromanoise', `${output}/projects/chromanoise`, { recursive: true });
+await copyFile('projects/design-docs.css', `${output}/projects/design-docs.css`);
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
   id, {
@@ -101,6 +102,8 @@ body { overflow-x: clip; }
 }
 </style></head>`)
   .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => chromanoiseCard + unassignedCard + match)
+  .replace('aria-label="View YEMA Moon Boutique project"', 'aria-label="View YEMA Moon Boutique art direction and experience design document"')
+  .replace('<h3>YEMA MOON BOUTIQUE</h3>\n          <p>A playable watch boutique on the Moon, where the watch you wear changes what you can do.</p>\n          <span class="paris-open-label">VIEW PROJECT ↗</span>', '<h3>YEMA MOON BOUTIQUE</h3>\n          <p>A playable watch boutique on the Moon, where the watch you wear changes what you can do.</p>\n          <span class="paris-open-label">VIEW DESIGN DOCUMENT ↗</span>')
   .replace(dataSource, () => `const pdata = ${serialize(homepageData)};\nconst yemaCanvaEmbed = ${serialize(yemaCanvaEmbed)};\n\n`)
   .replace(between('let macBookIndex = 0;', '/* ── PDF MODAL ── */\nconst pdfLinks'), () => `
 const projectURLs = ${serialize(pages)};
@@ -138,6 +141,10 @@ const markup = popup
 
 for (const [id, project] of Object.entries(pdata)) {
   const slug = pages[id];
+  if (["theUnassigned", "yemaMoon"].includes(id)) {
+    await cp(`projects/${slug}`, `${output}/projects/${slug}`, { recursive: true });
+    continue;
+  }
   const projectHead = head.replace(/<title>.*<\/title>/, () => `<title>${escapeHTML(project.title)} | Jen Chau</title>`);
   let projectMarkup = markup.replace(
     '<h1 class="modal-title" id="modal-title"></h1>',
