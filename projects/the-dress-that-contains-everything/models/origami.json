@@ -1,0 +1,29 @@
+{
+  "scenes": [
+    {
+      "target": "0m 36m 10m",
+      "orbit": "0deg 102deg 145m",
+      "fov": "58deg"
+    },
+    {
+      "target": "0m 25m 50m",
+      "orbit": "0deg 99deg 145m",
+      "fov": "58deg"
+    },
+    {
+      "target": "0m 46m -4m",
+      "orbit": "17deg 103deg 105m",
+      "fov": "58deg"
+    },
+    {
+      "target": "0m 32m 10m",
+      "orbit": "32deg 58deg 175m",
+      "fov": "65deg"
+    },
+    {
+      "target": "0m 25m 55m",
+      "orbit": "0deg 96deg 151m",
+      "fov": "58deg"
+    }
+  ]
+}

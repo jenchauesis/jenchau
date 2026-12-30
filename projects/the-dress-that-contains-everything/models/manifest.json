@@ -1,0 +1,61 @@
+{
+  "models": [
+    {
+      "id": "origami",
+      "parts": [
+        {
+          "name": "part-000",
+          "bytes": 1048575,
+          "sha256": "7824f134208e6b829bf82fe4f83f51c9e7bc3620d8b9ad54c0e98e156f30fa58"
+        },
+        {
+          "name": "part-001",
+          "bytes": 1048575,
+          "sha256": "23f353e6f205eed216725d09562dbb32e270d1c4394c59163498ee751dc92ed3"
+        },
+        {
+          "name": "part-002",
+          "bytes": 1048575,
+          "sha256": "235e5f50c15c13f629ef1ab72006187ae0d0cc5f3ddaae01089db316c90aa180"
+        },
+        {
+          "name": "part-003",
+          "bytes": 1048575,
+          "sha256": "f9a1bd9869e16425b7710281ac9a4da3d34bfaf8e4e8ced4cd156d3e18298372"
+        },
+        {
+          "name": "part-004",
+          "bytes": 1048575,
+          "sha256": "950388a373d6225b3cfb96314e9866627d04888eeb3f3596b39c8a54ccd035a9"
+        },
+        {
+          "name": "part-005",
+          "bytes": 1048575,
+          "sha256": "de63b9f1027debd5fa99358a44c710fc88a1d0113d272115d99a8bc4c3025c0d"
+        },
+        {
+          "name": "part-006",
+          "bytes": 1048575,
+          "sha256": "a62726806d1ddf069554866c8c174ad0b4ff90fe1cb282327fe0c4eaf534aa11"
+        },
+        {
+          "name": "part-007",
+          "bytes": 1048575,
+          "sha256": "edbea3fbcb4bcc65b20912a1ce00152d44403afbdb9c7732502f8ccd998a4f93"
+        },
+        {
+          "name": "part-008",
+          "bytes": 1048575,
+          "sha256": "735e0314e5c402fb393c95c10c6da222a281976f3d8cedf71bea5322a3a19e69"
+        },
+        {
+          "name": "part-009",
+          "bytes": 346273,
+          "sha256": "3ad6afc2d62234f00fb47c477143384dd7aaf872e8e35e9668738b0de05f82a0"
+        }
+      ],
+      "bytes": 9783448,
+      "sha256": "e07752b6937bf0585e51a975bd2c8b76ac960a772670bc1661a004ad684121ab"
+    }
+  ]
+}

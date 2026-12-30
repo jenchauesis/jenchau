@@ -1,5 +1,6 @@
-import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
+import { createHash } from 'node:crypto';
 import { unassigned, unassignedCard } from './projects/the-unassigned.mjs';
 
 const source = (await readFile('index.html', 'utf8')).replaceAll('\r\n', '\n');
@@ -59,6 +60,22 @@ await copyFile('projects/filters.js', `${output}/project-filters.js`);
 await cp('projects/media', `${output}/assets/unassigned`, { recursive: true });
 await cp('projects/chromanoise', `${output}/projects/chromanoise`, { recursive: true });
 await cp('projects/the-dress-that-contains-everything', `${output}/projects/the-dress-that-contains-everything`, { recursive: true });
+// Reassemble validated binary model chunks into lazy-loaded static GLBs.
+const eoyModels = `${output}/projects/the-dress-that-contains-everything/models`;
+const modelManifest = JSON.parse(await readFile(`${eoyModels}/manifest.json`, 'utf8'));
+for (const model of modelManifest.models) {
+  const buffers = [];
+  for (const part of model.parts) {
+    const bytes = await readFile(`${eoyModels}/${model.id}/${part.name}.bin`);
+    if (bytes.length !== part.bytes || createHash('sha256').update(bytes).digest('hex') !== part.sha256) throw new Error('EOY chunk mismatch: ' + model.id + '/' + part.name);
+    buffers.push(bytes);
+  }
+  const bytes = Buffer.concat(buffers);
+  if (bytes.length !== model.bytes || bytes.toString('ascii',0,4) !== 'glTF' || createHash('sha256').update(bytes).digest('hex') !== model.sha256) throw new Error('EOY GLB mismatch: ' + model.id);
+  await writeFile(`${eoyModels}/${model.id}.glb`, bytes);
+  await rm(`${eoyModels}/${model.id}`, {recursive:true,force:true});
+}
+
 await copyFile('projects/design-docs.css', `${output}/projects/design-docs.css`);
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
