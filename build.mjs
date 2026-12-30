@@ -50,12 +50,15 @@ const escapeHTML = value => value.replace(/[&<>"']/g, char => ({
 
 const chromanoiseCard = "      <a class=\"game-coming-card reveal paris-project-card yema-project-card chromanoise-card\" href=\"/projects/chromanoise/\" aria-label=\"View CHROMANOISE game design document\" style=\"display:block\">\n        <div class=\"game-drive-crop\">\n          <img class=\"yema-cover\" src=\"/projects/chromanoise/assets/iris-hero-2.jpg\" alt=\"\" loading=\"lazy\" style=\"object-position:50% 45%\">\n        </div>\n        <div class=\"paris-video-shade\"></div>\n        <div class=\"paris-project-label\">\n          <span>CHARACTER DESIGN · GAME DESIGN DOCUMENT · GOBELINS 2026</span>\n          <h3>CHROMANOISE</h3>\n          <p>In a monochrome world where music is a crime, three rebels protect the last recorded sounds.</p>\n          <span class=\"paris-open-label\">VIEW GDD ↗</span>\n        </div>\n      </a>\n";
 
+const eoyCard = "      <a class=\"game-coming-card reveal paris-project-card yema-project-card\" href=\"/projects/the-dress-that-contains-everything/\" aria-label=\"View The Dress That Contains Everything coming soon preview\" style=\"display:block\">\n        <div class=\"game-drive-crop\">\n          <img class=\"yema-cover\" src=\"/projects/the-dress-that-contains-everything/assets/atelier-0.jpg\" alt=\"Ornate Art Nouveau couture boutique at night\" loading=\"lazy\" decoding=\"async\">\n        </div>\n        <div class=\"paris-video-shade\"></div>\n        <div class=\"paris-project-label\">\n          <span>UNREAL ENGINE · END-OF-YEAR PROJECT · COMING SOON</span>\n          <h3>THE DRESS THAT CONTAINS EVERYTHING</h3>\n          <p>A couture atelier becomes a gateway to worlds shaped by paper, thread and porcelain.</p>\n          <span class=\"paris-open-label\">EXPLORE THE WORLDS ↗</span>\n        </div>\n      </a>\n";
+
 const output = 'dist';
 await mkdir(`${output}/projects`, { recursive: true });
 await copyFile('portrait.jpg', `${output}/portrait.jpg`);
 await copyFile('projects/filters.js', `${output}/project-filters.js`);
 await cp('projects/media', `${output}/assets/unassigned`, { recursive: true });
 await cp('projects/chromanoise', `${output}/projects/chromanoise`, { recursive: true });
+await cp('projects/the-dress-that-contains-everything', `${output}/projects/the-dress-that-contains-everything`, { recursive: true });
 await copyFile('projects/design-docs.css', `${output}/projects/design-docs.css`);
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
@@ -101,7 +104,7 @@ body { overflow-x: clip; }
   .work-browser .category-btn { flex: 0 0 auto; }
 }
 </style></head>`)
-  .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => chromanoiseCard + unassignedCard + match)
+  .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => eoyCard + chromanoiseCard + unassignedCard + match)
   .replace('aria-label="View YEMA Moon Boutique project"', 'aria-label="View YEMA Moon Boutique art direction and experience design document"')
   .replace('<h3>YEMA MOON BOUTIQUE</h3>\n          <p>A playable watch boutique on the Moon, where the watch you wear changes what you can do.</p>\n          <span class="paris-open-label">VIEW PROJECT ↗</span>', '<h3>YEMA MOON BOUTIQUE</h3>\n          <p>A playable watch boutique on the Moon, where the watch you wear changes what you can do.</p>\n          <span class="paris-open-label">VIEW DESIGN DOCUMENT ↗</span>')
   .replace(dataSource, () => `const pdata = ${serialize(homepageData)};\nconst yemaCanvaEmbed = ${serialize(yemaCanvaEmbed)};\n\n`)
@@ -196,4 +199,4 @@ if (MACARTHUR_BOOK_PAGES.length) {
   await mkdir(`${output}/projects/${slug}`, { recursive: true });
   await writeFile(`${output}/projects/${slug}/index.html`, page);
 }
-console.log(`Built homepage and ${Object.keys(pages).length + 1} project pages.`);
+console.log(`Built homepage and ${Object.keys(pages).length + 2} project pages.`);
