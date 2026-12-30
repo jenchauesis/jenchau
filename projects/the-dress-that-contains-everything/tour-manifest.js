@@ -314,7 +314,7 @@ window.TOUR_POINTS={
     },
     {
       "id": "workshop-door",
-      "name": "Textile workshop entrance",
+      "name": "Textile quarter lane",
       "pos": [
         -4600,
         10080,
@@ -326,29 +326,6 @@ window.TOUR_POINTS={
       "links": [
         {
           "id": "loom-corner",
-          "type": "walk"
-        },
-        {
-          "id": "workshop-room",
-          "type": "walk"
-        }
-      ]
-    },
-    {
-      "id": "workshop-room",
-      "name": "Textile storage room",
-      "pos": [
-        -4700,
-        10920,
-        600
-      ],
-      "yaw": 90,
-      "pitch": 0,
-      "interior": true,
-      "path": "tour/web/weave/workshop-room",
-      "links": [
-        {
-          "id": "workshop-door",
           "type": "walk"
         }
       ]
@@ -366,31 +343,8 @@ window.TOUR_POINTS={
       "path": "tour/web/weave/west-weaver",
       "links": [
         {
-          "id": "west-room",
-          "type": "walk"
-        },
-        {
           "id": "loom-corner",
           "type": "travel"
-        }
-      ]
-    },
-    {
-      "id": "west-room",
-      "name": "Western workshop room",
-      "pos": [
-        -12220,
-        1450,
-        1190
-      ],
-      "yaw": 90,
-      "pitch": 0,
-      "interior": true,
-      "path": "tour/web/weave/west-room",
-      "links": [
-        {
-          "id": "west-weaver",
-          "type": "walk"
         }
       ]
     },
@@ -409,74 +363,6 @@ window.TOUR_POINTS={
         {
           "id": "stairs",
           "type": "travel"
-        },
-        {
-          "id": "east-room",
-          "type": "walk"
-        },
-        {
-          "id": "south-bridge",
-          "type": "travel"
-        }
-      ]
-    },
-    {
-      "id": "east-room",
-      "name": "Eastern textile room",
-      "pos": [
-        12100,
-        6450,
-        700
-      ],
-      "yaw": 0,
-      "pitch": 0,
-      "interior": true,
-      "path": "tour/web/weave/east-room",
-      "links": [
-        {
-          "id": "east-loom",
-          "type": "walk"
-        }
-      ]
-    },
-    {
-      "id": "south-bridge",
-      "name": "Southern woven bridge",
-      "pos": [
-        2926,
-        -7692,
-        850
-      ],
-      "yaw": 90,
-      "pitch": 3,
-      "path": "tour/web/weave/south-bridge",
-      "links": [
-        {
-          "id": "east-loom",
-          "type": "travel"
-        },
-        {
-          "id": "south-room",
-          "type": "walk"
-        }
-      ]
-    },
-    {
-      "id": "south-room",
-      "name": "Southern artisan house",
-      "pos": [
-        8277,
-        -9496,
-        1190
-      ],
-      "yaw": 90,
-      "pitch": 0,
-      "interior": true,
-      "path": "tour/web/weave/south-room",
-      "links": [
-        {
-          "id": "south-bridge",
-          "type": "walk"
         }
       ]
     }
