@@ -23,8 +23,8 @@ window.TOUR_POINTS={
       "pitch": 5
     },
     {
-      "name": "Cranes plaza",
-      "path": "tour/web/origami/cranes",
+      "name": "Paper lantern plaza",
+      "path": "tour/web/origami/plazaedge",
       "yaw": -90,
       "pitch": 5
     }
@@ -44,6 +44,12 @@ window.TOUR_POINTS={
     }
   ],
   "porcelain": [
+    {
+      "name": "Imperial courtyard",
+      "path": "tour/web/porcelain/courtyard2",
+      "yaw": -90,
+      "pitch": 2
+    },
     {
       "name": "Dragon staircase",
       "path": "tour/web/porcelain/palace",
