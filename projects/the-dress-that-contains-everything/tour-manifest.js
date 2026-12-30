@@ -257,6 +257,10 @@ window.TOUR_POINTS={
         {
           "id": "east-loom",
           "type": "travel"
+        },
+        {
+          "id": "weaving-workshop-center",
+          "type": "walk"
         }
       ]
     },
@@ -283,6 +287,10 @@ window.TOUR_POINTS={
         {
           "id": "loom-corner",
           "type": "walk"
+        },
+        {
+          "id": "river-close",
+          "type": "travel"
         }
       ]
     },
@@ -309,6 +317,14 @@ window.TOUR_POINTS={
         {
           "id": "west-weaver",
           "type": "travel"
+        },
+        {
+          "id": "weaving-workshop-center",
+          "type": "walk"
+        },
+        {
+          "id": "sewing-interior-a",
+          "type": "walk"
         }
       ]
     },
@@ -326,6 +342,10 @@ window.TOUR_POINTS={
       "links": [
         {
           "id": "loom-corner",
+          "type": "walk"
+        },
+        {
+          "id": "sewing-interior-a",
           "type": "walk"
         }
       ]
@@ -363,8 +383,106 @@ window.TOUR_POINTS={
         {
           "id": "stairs",
           "type": "travel"
+        },
+        {
+          "id": "riverbank",
+          "type": "walk"
         }
       ]
+    },
+    {
+      "id": "weaving-workshop-center",
+      "name": "Weaving Workshop",
+      "pos": [
+        -3880,
+        6500,
+        850
+      ],
+      "yaw": 170,
+      "pitch": -5,
+      "interior": true,
+      "path": "tour/web/weave/weaving-workshop-center",
+      "links": [
+        {
+          "id": "stairs",
+          "type": "walk"
+        },
+        {
+          "id": "loom-corner",
+          "type": "walk"
+        }
+      ],
+      "preferredArrival": true
+    },
+    {
+      "id": "sewing-interior-a",
+      "name": "Sewing Workshop",
+      "pos": [
+        -6820,
+        10430,
+        600
+      ],
+      "yaw": 165,
+      "pitch": -7,
+      "interior": true,
+      "path": "tour/web/weave/sewing-interior-a",
+      "links": [
+        {
+          "id": "loom-corner",
+          "type": "walk"
+        },
+        {
+          "id": "workshop-door",
+          "type": "walk"
+        }
+      ],
+      "preferredArrival": true
+    },
+    {
+      "id": "riverbank",
+      "name": "Woven riverbank",
+      "pos": [
+        9300,
+        9300,
+        1000
+      ],
+      "yaw": -120,
+      "pitch": -3,
+      "path": "tour/web/weave/riverbank",
+      "links": [
+        {
+          "id": "east-loom",
+          "type": "walk"
+        },
+        {
+          "id": "river-close",
+          "type": "walk"
+        }
+      ],
+      "preferredArrival": true
+    },
+    {
+      "id": "river-close",
+      "name": "Woven river overlook",
+      "pos": [
+        7900,
+        9900,
+        900
+      ],
+      "yaw": -120,
+      "pitch": -10,
+      "path": "tour/web/weave/river-close",
+      "links": [
+        {
+          "id": "riverbank",
+          "type": "walk"
+        },
+        {
+          "id": "bazaar-central",
+          "type": "travel"
+        }
+      ],
+      "preferredArrival": true
     }
   ],
   "porcelain": [
