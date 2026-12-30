@@ -16,6 +16,10 @@ window.TOUR_POINTS={
         {
           "id": "street",
           "type": "walk"
+        },
+        {
+          "id": "sidewalk",
+          "type": "walk"
         }
       ]
     },
@@ -31,6 +35,48 @@ window.TOUR_POINTS={
         5090,
         150
       ],
+      "links": [
+        {
+          "id": "facade",
+          "type": "walk"
+        },
+        {
+          "id": "street-cross",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "street-cross",
+      "name": "Couture district crossing",
+      "pos": [
+        -2880,
+        6500,
+        145
+      ],
+      "yaw": -90,
+      "pitch": 4,
+      "exterior": true,
+      "path": "tour/web/atelier/street-cross",
+      "links": [
+        {
+          "id": "street",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "sidewalk",
+      "name": "Boutique corner",
+      "pos": [
+        -4000,
+        2850,
+        145
+      ],
+      "yaw": -55,
+      "pitch": 9,
+      "exterior": true,
+      "path": "tour/web/atelier/sidewalk",
       "links": [
         {
           "id": "facade",
@@ -55,6 +101,10 @@ window.TOUR_POINTS={
         {
           "id": "plazaedge",
           "type": "walk"
+        },
+        {
+          "id": "paper-gate",
+          "type": "walk"
         }
       ]
     },
@@ -72,6 +122,90 @@ window.TOUR_POINTS={
       "links": [
         {
           "id": "gatewalk",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "paper-gate",
+      "name": "Paper gate approach",
+      "pos": [
+        0,
+        14250,
+        320
+      ],
+      "yaw": -90,
+      "pitch": 3,
+      "path": "tour/web/origami/paper-gate",
+      "links": [
+        {
+          "id": "gatewalk",
+          "type": "walk"
+        },
+        {
+          "id": "lower-avenue",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "lower-avenue",
+      "name": "Lower paper street",
+      "pos": [
+        0,
+        11700,
+        320
+      ],
+      "yaw": -90,
+      "pitch": 3,
+      "path": "tour/web/origami/lower-avenue",
+      "links": [
+        {
+          "id": "paper-gate",
+          "type": "walk"
+        },
+        {
+          "id": "west-paper-lane",
+          "type": "walk"
+        },
+        {
+          "id": "east-paper-lane",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "west-paper-lane",
+      "name": "Western paper street",
+      "pos": [
+        -6500,
+        12000,
+        250
+      ],
+      "yaw": 180,
+      "pitch": 3,
+      "path": "tour/web/origami/west-paper-lane",
+      "links": [
+        {
+          "id": "lower-avenue",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "east-paper-lane",
+      "name": "Eastern paper street",
+      "pos": [
+        6600,
+        12000,
+        250
+      ],
+      "yaw": 0,
+      "pitch": 3,
+      "path": "tour/web/origami/east-paper-lane",
+      "links": [
+        {
+          "id": "lower-avenue",
           "type": "walk"
         }
       ]
@@ -279,6 +413,10 @@ window.TOUR_POINTS={
         {
           "id": "east-room",
           "type": "walk"
+        },
+        {
+          "id": "south-bridge",
+          "type": "travel"
         }
       ]
     },
@@ -297,6 +435,47 @@ window.TOUR_POINTS={
       "links": [
         {
           "id": "east-loom",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "south-bridge",
+      "name": "Southern woven bridge",
+      "pos": [
+        2926,
+        -7692,
+        850
+      ],
+      "yaw": 90,
+      "pitch": 3,
+      "path": "tour/web/weave/south-bridge",
+      "links": [
+        {
+          "id": "east-loom",
+          "type": "travel"
+        },
+        {
+          "id": "south-room",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "south-room",
+      "name": "Southern artisan house",
+      "pos": [
+        8277,
+        -9496,
+        1190
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "interior": true,
+      "path": "tour/web/weave/south-room",
+      "links": [
+        {
+          "id": "south-bridge",
           "type": "walk"
         }
       ]
@@ -320,6 +499,14 @@ window.TOUR_POINTS={
           "type": "walk"
         },
         {
+          "id": "west-court",
+          "type": "walk"
+        },
+        {
+          "id": "east-court",
+          "type": "walk"
+        },
+        {
           "id": "merchant",
           "type": "travel"
         }
@@ -340,6 +527,10 @@ window.TOUR_POINTS={
         {
           "id": "courtyard2",
           "type": "walk"
+        },
+        {
+          "id": "garden-house",
+          "type": "walk"
         }
       ]
     },
@@ -356,7 +547,137 @@ window.TOUR_POINTS={
       ],
       "links": [
         {
+          "id": "merchant-approach",
+          "type": "walk"
+        },
+        {
           "id": "courtyard2",
+          "type": "travel"
+        }
+      ]
+    },
+    {
+      "id": "west-court",
+      "name": "West courtyard",
+      "pos": [
+        -3000,
+        5400,
+        485
+      ],
+      "yaw": -90,
+      "pitch": 3,
+      "path": "tour/web/porcelain/west-court",
+      "links": [
+        {
+          "id": "courtyard2",
+          "type": "walk"
+        },
+        {
+          "id": "merchant-approach",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "merchant-approach",
+      "name": "Merchant quarter approach",
+      "pos": [
+        -6200,
+        6600,
+        485
+      ],
+      "yaw": 180,
+      "pitch": 3,
+      "path": "tour/web/porcelain/merchant-approach",
+      "links": [
+        {
+          "id": "west-court",
+          "type": "walk"
+        },
+        {
+          "id": "merchant",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "garden-house",
+      "name": "Garden house veranda",
+      "pos": [
+        -3150,
+        1200,
+        485
+      ],
+      "yaw": 180,
+      "pitch": 0,
+      "interior": false,
+      "path": "tour/web/porcelain/garden-house",
+      "links": [
+        {
+          "id": "palace",
+          "type": "walk"
+        }
+      ]
+    },
+    {
+      "id": "east-court",
+      "name": "East courtyard",
+      "pos": [
+        3200,
+        5400,
+        485
+      ],
+      "yaw": -90,
+      "pitch": 3,
+      "path": "tour/web/porcelain/east-court",
+      "links": [
+        {
+          "id": "courtyard2",
+          "type": "walk"
+        },
+        {
+          "id": "tower",
+          "type": "travel"
+        },
+        {
+          "id": "lotus",
+          "type": "travel"
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "Traditional ancestral shrine",
+      "pos": [
+        9800,
+        1250,
+        500
+      ],
+      "yaw": 180,
+      "pitch": 0,
+      "interior": true,
+      "path": "tour/web/porcelain/tower",
+      "links": [
+        {
+          "id": "east-court",
+          "type": "travel"
+        }
+      ]
+    },
+    {
+      "id": "lotus",
+      "name": "Lotus garden",
+      "pos": [
+        9800,
+        -2600,
+        505
+      ],
+      "yaw": 90,
+      "pitch": 3,
+      "path": "tour/web/porcelain/lotus",
+      "links": [
+        {
+          "id": "east-court",
           "type": "travel"
         }
       ]
