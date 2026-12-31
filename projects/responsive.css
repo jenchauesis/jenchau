@@ -1,0 +1,56 @@
+/* Phones and tablets. Loaded last on the homepage and the project pages; mouse-driven desktops wider than 1100px never match. */
+@media(max-width:1100px),(hover:none) and (pointer:coarse){
+/* The pixel face is unreadable at label size on a handheld: labels move to Space Mono, the logo keeps the pixels. */
+:root{--font-pixel:'Space Mono',monospace;--text-dim:rgba(239,239,239,.74)}
+html{-webkit-text-size-adjust:100%}
+.nav-logo .l1{font-family:'Press Start 2P',monospace;font-size:12px}.nav-logo .l3{font-size:12px;color:#a5a5a5}
+.nav-links{gap:1.4rem}.nav-links a{font-size:13px;letter-spacing:.04em;color:#c4c4c4;padding:12px 0}
+.hero{min-height:100svh}.desktop-notice{display:none}
+.hero-eyebrow,.contact-eyebrow{font-size:13px;letter-spacing:.14em;color:#a5a5a5}.contact-sub{color:#a5a5a5}
+.hero-title{font-size:clamp(5.6rem,21vw,11rem)}.hero-subtitle{text-wrap:balance}
+.cross-label,.btn,.contact-link{font-size:14px;letter-spacing:.04em}.tag{font-size:12px;padding:6px 11px;color:#b5b5b5}
+.btn,.contact-link,.doc-btn,.rec-pdf-btn,.view-btn,.modal-project-pdf a,.view-more-btn,.project-page .modal-close{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.02em}
+.rec-pdf-btn,.doc-btn{padding-inline:16px;color:#dcdcdc}
+.section-num,.work-category-kicker,.project-num,.doc-kicker,.tl-date,.tl-role,.modal-domain,.meta-item,.vm-slot-label,.media-caption,.modal-media-item.media-bts .media-caption,.mac-book-label,.mac-book-counter,.watch-section-title,.watch-row-label,.fragment-end small{font-size:12px;letter-spacing:.03em;line-height:1.5;color:#a0a0a0}
+.project-domain,.ptag,.tl-badge{font-size:12px;letter-spacing:.02em;line-height:1.4}.ptag{color:#b0b0b0;border-color:#444}
+.subsec-title,.id-label,.portrait-name{font-size:14px;letter-spacing:.04em}
+.project-desc,.visual-fragments-desc,.doc-desc,.work-category-desc,.watch-section-note{font-size:15px;line-height:1.65}
+.rec-badge,.project-media-badge,.pdf-modal-title,.pdf-modal-close{font-size:12px}.rec-q{font-size:16px;line-height:1.75;color:#bdbdbd}.rec-role{font-size:14px;color:#a5a5a5}
+.mac-book-controls button{font-size:13px;min-height:44px}.footer-block{font-size:12px;letter-spacing:0}
+.yema-book-footer a{font-size:13px}
+/* One row of filters that slides, instead of two rows that eat the screen. */
+.work-browser .category-nav{padding:9px 0}
+.category-nav-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:clamp(12px,3vw,32px);scroll-padding-inline:40px;mask-image:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 42px),#0000)}
+.category-nav-inner::-webkit-scrollbar{display:none}.category-label{display:none}.category-btn{flex:none;min-height:44px;font-size:13px;padding:0 17px}
+.about,.exp-edu{padding-block:6rem}
+#vm-projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portfolio-docs-grid>:last-child:nth-child(odd){grid-column:1/-1}
+.visual-fragments-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.fragment-end{display:none}
+.project-page .modal-header{padding:14px clamp(16px,4vw,40px)}.project-page .modal-close{white-space:nowrap;padding:0 16px}
+.project-page .modal-title{font-size:clamp(26px,5vw,44px)}.project-intro{font-size:17px;color:#d2d2d2}
+.hero-title{font-size:clamp(5.6rem,min(21vw,19svh),11rem)}.hero-subtitle span{white-space:nowrap}
+.portrait-detail{color:#b5b5b5;font-size:15px}.meta-item{color:#ddd}.meta-item>:first-child{color:#a0a0a0}.contact-link{color:#dcdcdc}.tl-badge{padding:6px 10px}.ticker-inner span{font-size:12px}
+.portfolio-doc-card::after{content:none}.creature-project-card .project-info{padding:18px 16px}.creature-media-tag{font-size:12px!important}
+}
+@media(max-width:1000px){
+.recs-grid{grid-template-columns:minmax(0,1fr);gap:1.75rem}.rec-q{margin-bottom:1.25rem}
+}
+@media(max-width:1000px) and (min-width:701px){
+.about-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem;align-items:start}.identity-block{grid-template-columns:minmax(0,1fr)}.id-panel.bridge{grid-column:auto}
+}
+@media(max-width:700px){
+body>nav:first-of-type{gap:0;padding:8px 12px 0}
+.nav-links{flex-wrap:nowrap;justify-content:space-between;gap:9px;overflow-x:auto;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{font-size:12px;letter-spacing:-.02em;padding:11px 0 13px}
+.hero{padding:7rem 1rem 9rem}.hero-crossover{flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:8px}.cross-label{font-size:12px;padding:9px 10px;white-space:nowrap}
+.hero-title{font-size:clamp(5.4rem,29vw,8.5rem);line-height:.88}.hero-ctas{flex-direction:row;flex-wrap:nowrap;justify-content:center}
+.about,.exp-edu{padding-block:4.5rem}.contact{padding-block:6rem 5rem}.section-header{margin-bottom:2.2rem}.work-category{margin-bottom:4rem}
+.about-text p{font-size:16px;line-height:1.75}
+#vm-projects-grid,.portfolio-docs-grid{grid-template-columns:minmax(0,1fr)}
+.visual-fragments-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.recs-grid{padding-inline:1.2rem}.footer-blocks{display:grid;grid-template-columns:repeat(2,1fr)}
+}
+/* Phone held sideways: one slim header row, so the work keeps the screen. */
+@media(max-height:500px) and (orientation:landscape){
+body>nav:first-of-type{padding:0 16px}.nav-logo br,.nav-logo .l2,.nav-logo .l3{display:none}.nav-links{gap:1rem}
+.category-btn{min-height:38px;padding-block:0}.work-browser .category-nav{padding:5px 0}.hero{padding-block:5rem 8rem}
+}

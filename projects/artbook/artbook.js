@@ -1,4 +1,4 @@
-const fit = () => { const p = matchMedia('(max-width:760px)').matches; document.documentElement.style.setProperty('--z', p ? 1 : document.documentElement.clientWidth/1600); };
+const fit = () => { const p = matchMedia('(max-width:1000px),(max-width:1100px) and (orientation:portrait)').matches; document.documentElement.style.setProperty('--z', p ? 1 : document.documentElement.clientWidth/1600); };
 fit(); addEventListener('resize', fit);
 document.querySelectorAll('.group').forEach((g,n) => { const s = [...g.children], bar = document.createElement('div'); bar.className = 'tabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label',g.dataset.label||'Pages');
   const pick = (i,focus) => s.forEach((x,k) => { x.classList.toggle('on',k===i); const b = bar.children[k]; b.setAttribute('aria-selected',k===i); b.tabIndex = k===i?0:-1; if (k===i) { bar.style.setProperty('--tabink',x.dataset.ink||''); bar.style.setProperty('--paper',x.dataset.paper||''); if (focus) b.focus(); } });
