@@ -49,8 +49,52 @@
     },
     atelier: { eyebrow: 'Paris Atelier · NPC design sheet', title: 'The house <em>staff.</em>',
       soon: 'Held back for the reveal', soonText: 'The atelier’s people are designed together with its interior, which stays closed until the full experience.' },
-    weave: { eyebrow: 'Woven Realm · NPC design sheet', title: 'Folk of the <em>woven realm.</em>',
-      soon: 'In production', soonText: 'Townsfolk, loom-tenders and camels spun from yarn. Their sheet opens here once the thread characters are finished.' },
+    weave: {
+      eyebrow: 'Woven Realm · NPC design sheet',
+      title: 'Folk of the <em>woven realm.</em>',
+      lede: 'Eight townsfolk and a camel, wound from twine and dressed in cloth, keep the weaving city at work. Each one is a real-time 3D character with three seamless loops: a walk matched to its speed in Unreal, an idle, and a gesture from its trade.',
+      tags: 'Character design · Blender · Unreal Engine AI',
+      foot: ['8 citizens and a camel · 18 walking the city in Unreal', 'Real-time GLB · drag to orbit'],
+      kind: 'thread-and-twine', mesh: 'baked thread detail',
+      cast: [
+        { id: 'weaver', name: 'Weaver', role: 'Loom house · the weaving hall',
+          bio: 'Brown yarn hair tied low, an indigo dress under a burlap apron, bobbins hanging from the rope belt. The kilims on the market walls start with her.',
+          props: 'Upright loom · weft comb · shuttle', act: 'Beats the weft down at her standing loom, then moves along for the next pass.',
+          speed: 75, walk: 34, idle: 90, actf: 96, tris: 10479, h: '≈ 1.68 m' },
+        { id: 'tailor', name: 'Tailor', role: 'Cutting room · side lanes',
+          bio: 'Turban, rust tunic with a crossed collar, forearms bound in darker twine. He measures by eye and is rarely wrong.',
+          props: 'Shears · cutting table · cloth bolts', act: 'Leans over the table, holds the cloth flat and cuts along it.',
+          speed: 79, walk: 34, idle: 90, actf: 120, tris: 9918, h: '≈ 1.66 m' },
+        { id: 'clothier', name: 'Clothier', role: 'Fabric stall · covered market',
+          bio: 'Patterned cap, indigo tunic and a mustard rope belt. Every colour the city dyes passes through his arms, folded.',
+          props: 'Folded cloth · kilim · stool', act: 'Sets the stack down, holds a kilim up by its corners and turns it to the light.',
+          speed: 64, walk: 36, idle: 90, actf: 150, tris: 8985, h: '≈ 1.66 m' },
+        { id: 'merchant', name: 'Merchant', role: 'Carpet trade · the main street',
+          bio: 'Cream turban over an ikat cap, a long ikat coat with woven borders. The rug under his arm is always the best one he has.',
+          props: 'Rolled rug · ikat coat', act: 'Hugs the rug, waves customers over, bows as they stop.',
+          speed: 74, walk: 34, idle: 90, actf: 150, tris: 9732, h: '≈ 1.67 m' },
+        { id: 'cameleer', name: 'Cameleer', role: 'Caravan · the city gate',
+          bio: 'Scarf wound to the eyes, linen tunic, a gourd canteen and a hank of rope on the shoulder. He smells the wells before the camels do.',
+          props: 'Rope hank · gourd · lead rope', act: 'Leans back and hauls the lead rope tight on the hitching post.',
+          speed: 79, walk: 34, idle: 90, actf: 120, tris: 11789, h: '≈ 1.68 m' },
+        { id: 'camel', name: 'Camel', role: 'Caravan · the bridges',
+          bio: 'Wound from golden twine around a long, patient neck. Three blankets, two linen sacks and the week’s rugs ride on its back.',
+          props: 'Halter · saddle blankets · packs', act: 'Reaches down to sniff the sand, tosses its head, lifts a foot.',
+          speed: 52, walk: 40, idle: 90, actf: 150, tris: 11532, h: '≈ 1.70 m' },
+        { id: 'townsman', name: 'Townsman', role: 'Market walker · everywhere',
+          bio: 'Bare wrapped twine, an indigo sash over a linen kilt. The plainest citizen, and the one you meet on every street.',
+          props: 'Yarn basket · sash', act: 'Waves to someone he knows, then checks the yarn in his basket.',
+          speed: 74, walk: 34, idle: 90, actf: 150, tris: 7589, h: '≈ 1.66 m' },
+        { id: 'elder', name: 'Elder', role: 'Council · shaded doorways',
+          bio: 'White yarn beard over three layered robes in rust, ochre and indigo. The slowest walker in the realm; people wait for him.',
+          props: 'Cane · layered robes', act: 'Leans on the cane and strokes his beard, twice, before he answers.',
+          speed: 37, walk: 46, idle: 90, actf: 150, tris: 10426, h: '≈ 1.66 m' },
+        { id: 'musician', name: 'Musician', role: 'Street music · the squares',
+          bio: 'Red patterned cap, rust tunic with a stitched collar. He tunes the oud to the beat of the looms.',
+          props: 'Oud', act: 'Plays, sways and nods along to his own tune.',
+          speed: 64, walk: 36, idle: 90, actf: 120, tris: 9232, h: '≈ 1.67 m' },
+      ],
+    },
     porcelain: { eyebrow: 'Vietnam Porcelain · NPC design sheet', title: 'Figures in <em>glaze.</em>',
       soon: 'In production', soonText: 'Potters, merchants and animals in blue-and-white porcelain. Their sheet opens here once the ceramic characters are finished.' },
   };
@@ -103,14 +147,14 @@
     cur = (i + W.cast.length) % W.cast.length;
     const c = W.cast[cur];
     mv.src = `${BASE}${world}/${c.id}.glb`;
-    mv.alt = `${c.name}, animated papercraft NPC`;
+    mv.alt = `${c.name}, animated ${W.kind || 'papercraft'} NPC`;
     q('.npcs__badge').textContent = c.name;
     q('.npcs__index').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(W.cast.length).padStart(2, '0')}`;
     q('.npcs__role').textContent = c.role;
     q('.npcs__name').textContent = c.name;
     q('.npcs__bio').textContent = c.bio;
     q('.npcs__dl').innerHTML = `<dt>Props</dt><dd>${c.props}</dd><dt>Height</dt><dd>${c.h} in game</dd>` +
-      `<dt>Walk</dt><dd>${c.speed} cm/s · ${c.walk}-frame cycle</dd><dt>Mesh</dt><dd>${c.tris.toLocaleString('en')} tris · paper-thick folds</dd>`;
+      `<dt>Walk</dt><dd>${c.speed} cm/s · ${c.walk}-frame cycle</dd><dt>Mesh</dt><dd>${c.tris.toLocaleString('en')} tris · ${W.mesh || 'paper-thick folds'}</dd>`;
     root.querySelectorAll('.npcs__card').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === cur));
   }
 
