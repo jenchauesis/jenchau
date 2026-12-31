@@ -122,7 +122,7 @@ function frame(now) {
   const b = BOXES[cur], k = 1-Math.exp(-3.2*S*dt);
   scene.background.lerp(A.set(b.glow).lerp(B.set(b.bg),.90),k); key.color.lerp(A.set(b.key),k); rim.color.lerp(A.set(b.rim),k);
   key.intensity += (b.ki-key.intensity)*k; rim.intensity += (.9-rim.intensity)*k; scene.environmentIntensity += (b.ei-scene.environmentIntensity)*k; bloom.strength += (b.bloom-bloom.strength)*k;
-  const back = portrait ? 8.6/Math.min(1,camera.aspect/.62) : 7.9; camera.position.set(mx*.22*(1-open),.12-my*.12*(1-open),back-open*.55); camera.lookAt(0,portrait?-.86:-.34+open*.08,0);
+  const back = portrait ? 9.7/Math.min(1,camera.aspect/.62) : 7.9; camera.position.set(mx*.22*(1-open),.12-my*.12*(1-open),back-open*.55); camera.lookAt(0,portrait?-.79:-.34+open*.08,0);
   for (const it of items) {
     if (!it.root) continue; it.born = Math.min(1,it.born+dt/(still?.01:1.1)); const d = wrap(it.i-pos), a = Math.abs(d), near = 1-smooth(0,1,a), edge = 1-smooth(M/2-1.1,M/2-.35,a), e = 1-Math.pow(1-it.born,3);
     lay(d,L); const away = open*(1-near); it.g.visible = edge>.01 && away<.985; it.near = near;
