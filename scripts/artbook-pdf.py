@@ -9,7 +9,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 1600, 'height': 900})
-    for s in sys.argv[1:] or ['chromanoise', 'the-dress-that-contains-everything', 'the-unassigned', 'yema-moon-boutique']:
+    for s in sys.argv[1:] or ['chromanoise', 'the-unassigned', 'yema-moon-boutique']:
         pg.goto(f'http://127.0.0.1:{srv.server_port}/projects/{s}/artbook/', wait_until='networkidle'); pg.emulate_media(media='print')
         pg.wait_for_timeout(300); pg.evaluate("document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => console.log(i.src)))))")
         pg.pdf(path=os.path.join(OUT, s + '.pdf'), prefer_css_page_size=True, print_background=True); pg.emulate_media(media='screen'); print(s)

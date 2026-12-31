@@ -85,7 +85,7 @@ await copyFile('projects/gamebox/gamebox.css', `${output}/assets/gamebox/gamebox
 const gameStage = (await readFile('projects/gamebox/stage.html', 'utf8')).replaceAll('\r\n', '\n');
 // Artbook editions of the GDDs: one page per project, the same markup prints to the downloadable PDF (see scripts/artbook-pdf.py).
 await cp('projects/artbook', `${output}/assets/artbook`, { recursive: true, filter: file => !file.endsWith('.html') });
-for (const [slug, title] of [['chromanoise', 'Chromanoise'], ['the-dress-that-contains-everything', 'The Dress That Contains Everything'], ['the-unassigned', 'The Unassigned'], ['yema-moon-boutique', 'YEMA Moon Boutique']]) {
+for (const [slug, title] of [['chromanoise', 'Chromanoise'], ['the-unassigned', 'The Unassigned'], ['yema-moon-boutique', 'YEMA Moon Boutique']]) {
   const sheets = await readFile(`projects/artbook/${slug}.html`, 'utf8');
   await mkdir(`${output}/projects/${slug}/artbook`, { recursive: true });
   await writeFile(`${output}/projects/${slug}/artbook/index.html`, `<!DOCTYPE html>

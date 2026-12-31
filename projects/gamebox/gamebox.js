@@ -10,7 +10,7 @@ const SITE = '/projects/';
 /* One entry per box. tilt = resting pitch, yaw = resting turn, s = scale on stage. */
 export const BOXES = [
   {file:'the-dress.glb', name:'The Dress That Contains Everything', kind:'Interactive fashion fable, Unreal Engine, in progress',
-   line:'A couture atelier becomes a gateway to worlds shaped by paper, thread and porcelain.', url:SITE+'the-dress-that-contains-everything/artbook/',
+   line:'A couture atelier becomes a gateway to worlds shaped by paper, thread and porcelain.', url:SITE+'the-dress-that-contains-everything/',
    bg:'#150d12', glow:'#6b3440', key:'#fff1e4', rim:'#c05a78', ki:1.7, ei:.6, tilt:.05, yaw:-.16, s:1.0, bloom:.34},
   {file:'chromanoise.glb', name:'Chromanoise', kind:'Character design and game design document, 2026',
    line:'In a monochrome world where music is a crime, three rebels protect the last recorded sounds.', url:SITE+'chromanoise/artbook/',
@@ -79,7 +79,7 @@ function show(i) {
   active = i; const b = BOXES[i]; stage.style.setProperty('--gb-glow',b.glow);
   [...tabs.querySelectorAll('button')].forEach((t,k) => t.setAttribute('aria-current',k===i));
   const s = stage.querySelectorAll('.gb-swap'); s.forEach(e => e.classList.add('off')); clearTimeout(timer);
-  timer = setTimeout(() => { $('name').textContent = b.name; $('kind').textContent = b.kind; $('line').textContent = b.line; $('go').href = b.url; s.forEach(e => e.classList.remove('off')); }, still||!$('name').textContent ? 0 : 260);
+  timer = setTimeout(() => { $('name').textContent = b.name; $('kind').textContent = b.kind; $('line').textContent = b.line; $('go').href = b.url; $('go').textContent = b.url.endsWith('/artbook/') ? 'Open the artbook' : 'View project'; s.forEach(e => e.classList.remove('off')); }, still||!$('name').textContent ? 0 : 260);
 }
 show(0);
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('open').onclick = () => setOpen(openT?0:1);
