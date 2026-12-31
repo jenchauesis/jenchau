@@ -25,7 +25,7 @@ img{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none}
 .tabs{position:absolute;width:max-content;max-width:1560px;z-index:6;display:flex;gap:8px;left:50%;bottom:18px;translate:-50% 0}
 .tabs button{white-space:nowrap;font:600 18px/1 var(--body);min-height:46px;padding:0 24px;border-radius:var(--round,99px);border:1.5px solid var(--tabink,var(--ink));background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--tabink,var(--ink));cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--tabink,var(--ink));color:var(--paper)}
-@media screen and (max-width:760px){.bar{padding:8px 12px}.bar .opt{display:none}.book,.s{width:100%;zoom:1}
+@media screen and (max-width:1000px),screen and (max-width:1100px) and (orientation:portrait){.bar{padding:8px 12px}.bar .opt{display:none}.book,.s{width:100%;zoom:1}
 .s,.group>.s.on{display:flex;flex-direction:column;gap:18px;height:auto;padding:34px 20px 40px!important;font-size:16px!important}.s>*{width:100%;height:auto;margin:0!important;padding-left:0!important;padding-right:0!important}
 .s h1{font-size:clamp(34px,11.5vw,56px)!important;overflow-wrap:anywhere}.s h2{font-size:33px!important}.s h3{font-size:22px!important}.s p{font-size:17px!important}.s small,.cap{font-size:14px!important}
 .book>.s:first-child{min-height:calc(86svh - 60px);justify-content:flex-end}
@@ -40,4 +40,14 @@ img{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none}
 .vid{display:flex;flex-direction:column;gap:14px;padding-right:14px}.vid .screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}.vid img{width:100%;height:100%;object-fit:cover}.vid figcaption{font-size:20px}
 .vid button{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;border-radius:var(--round,99px);background:var(--accent);color:var(--onaccent);font:600 21px/1 var(--body);cursor:pointer}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid .playing button{display:none}
-@media screen and (max-width:760px){.vid button{font-size:16px;min-height:48px;left:12px;bottom:12px}.vid figcaption{font-size:15px}}
+@media screen and (max-width:1000px),screen and (max-width:1100px) and (orientation:portrait){.vid button{font-size:16px;min-height:48px;left:12px;bottom:12px}.vid figcaption{font-size:15px}}
+@media screen and (max-width:1000px),screen and (max-width:1100px) and (orientation:portrait){
+.tabs{scrollbar-width:none}.tabs button{color:var(--deskink);border-color:color-mix(in srgb,var(--deskink) 45%,transparent);background:none}.tabs button[aria-selected=true]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}}
+/* Tablets: the same reflow, set as spreads. Pictures pair up, a lone picture takes the full measure, text keeps a readable line. */
+@media screen and (min-width:600px) and (max-width:1000px),screen and (min-width:600px) and (max-width:1100px) and (orientation:portrait){
+.s,.group>.s.on{flex-flow:row wrap;align-content:center;gap:26px;padding:64px 52px 68px!important;font-size:19px!important}
+.s>*{flex:0 0 100%}.s>figure:not(.under):not(.scr),.s>.pw,.s>.round{flex:1 1 40%;width:auto}
+.s h1{font-size:92px!important}.s h2{font-size:60px!important}.s h3{font-size:30px!important}.s p{font-size:20px!important;max-width:64ch}.s small,.cap,.vid figcaption{font-size:16px!important}
+.book>.s:first-child{min-height:min(72svh,900px);align-content:flex-end}.group>.s.on:has(>.im.under){min-height:min(76svh,940px);align-content:flex-end}
+.im:not(.under) img{max-height:none;aspect-ratio:4/3}.s>.im:not(.under):only-of-type img{aspect-ratio:16/9}.fit img{max-height:38svh}
+.tabs{justify-content:center;padding:12px 24px}.tabs button{font-size:17px}.group:has(.tabs>:nth-child(6)) .tabs{justify-content:flex-start}}

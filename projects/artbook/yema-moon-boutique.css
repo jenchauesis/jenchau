@@ -13,5 +13,7 @@
 .big{font:700 30px/1.25 var(--display)}
 .team td{padding:14px 30px 14px 0;border-top:2px solid #10172233}.team{border-collapse:collapse;width:100%}
 .pw{display:flex;flex-direction:column}.pw .im{height:330px}.pw>div{padding:22px 26px 0 0}
-@media screen and (max-width:760px){.s h2{font-size:38px}.watches{flex-wrap:wrap;gap:14px;justify-content:center}.watches figure{flex:0 0 44%}.watches img{height:190px}.path{grid-template-columns:1fr 1fr;gap:26px 0}.dial{display:none}.big{font-size:20px}}
-@media screen and (max-width:760px){.s>.im.under img{translate:none!important;scale:none!important;object-position:70% 50%}}
+@media screen and (max-width:1000px),screen and (max-width:1100px) and (orientation:portrait){.s h2{font-size:38px}.watches{flex-wrap:wrap;gap:14px;justify-content:center}.watches figure{flex:0 0 44%}.watches img{height:190px}.path{grid-template-columns:1fr 1fr;gap:26px 0}.dial{display:none}.big{font-size:20px}}
+@media screen and (max-width:1000px),screen and (max-width:1100px) and (orientation:portrait){.s>.im.under img{translate:none!important;scale:none!important;object-position:70% 50%}}
+@media screen and (max-width:1000px),screen and (max-width:1100px) and (orientation:portrait){.pw .im{height:auto;margin:0!important}.lunar .over.end h2{color:var(--ink)!important;text-shadow:none!important}.s>div>div[style*="padding:70px"]{padding:0!important}.watches figcaption{font-size:16px}}
+@media screen and (min-width:600px) and (max-width:1000px),screen and (min-width:600px) and (max-width:1100px) and (orientation:portrait){.watches figure{flex:0 0 22%}.watches img{height:210px}.path{grid-template-columns:repeat(5,1fr)}.path h3{font-size:22px!important}.path p{font-size:16px!important}}

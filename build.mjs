@@ -120,6 +120,8 @@ function addGameBoxes(html) {
 }
 
 await copyFile('projects/design-docs.css', `${output}/projects/design-docs.css`);
+await copyFile('projects/responsive.css', `${output}/projects/responsive.css`);
+const handheld = '<link rel="stylesheet" href="/projects/responsive.css">';
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
   id, {
@@ -166,7 +168,8 @@ body { overflow-x: clip; }
 @media (max-width: 650px) {
   .work-browser .category-btn { flex: 0 0 auto; }
 }
-</style></head>`)
+</style>
+${handheld}</head>`)
   .replace('      <div class="game-coming-card reveal paris-project-card yema-project-card"', match => eoyCard + chromanoiseCard + unassignedCard + match)
   .replace('aria-label="View YEMA Moon Boutique project"', 'aria-label="View YEMA Moon Boutique art direction and experience design document"')
   .replace('<h3>YEMA MOON BOUTIQUE</h3>\n          <p>A playable watch boutique on the Moon, where the watch you wear changes what you can do.</p>\n          <span class="paris-open-label">VIEW PROJECT ↗</span>', '<h3>YEMA MOON BOUTIQUE</h3>\n          <p>A playable watch boutique on the Moon, where the watch you wear changes what you can do.</p>\n          <span class="paris-open-label">VIEW DESIGN DOCUMENT ↗</span>')
@@ -242,6 +245,7 @@ for (const [id, project] of Object.entries(pdata)) {
 .project-page .modal-info > * { min-width: 0; }
 .project-page .modal-body iframe { max-width: 100%; }
 </style>
+${handheld}
 </head>
 <body>
 ${projectMarkup}
