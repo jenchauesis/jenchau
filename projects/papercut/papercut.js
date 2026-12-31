@@ -25,10 +25,11 @@ let pos = 0, goal = 0, active = -1, W = 0, H = 0, px = 0, py = 0, mx = 0, my = 0
 function show(i) { active = i; const w = WORKS[i], c = stage.querySelector('.pc-cap'); c.classList.add('off'); clearTimeout(tm);
   tm = setTimeout(() => { $('kind').textContent = w.kind; $('name').textContent = w.name; $('line').textContent = w.line; $('go').href = P+w.url+'/'; c.classList.remove('off'); }, $('name').textContent && !still ? 200 : 0);
   items.forEach(it => { const near = Math.abs(wrap(it.i-i)); if (near<=3) load(it); it.el.tabIndex = near<=2 ? 0 : -1; it.el.toggleAttribute('aria-current',it.i===i); }); }
+const title = stage.querySelector('.pc-title'), TALL = Math.max(...WORKS.map(w => w.h));
 function draw(now) { requestAnimationFrame(draw); const dt = Math.min(.05,(now-last)/1000); last = now; if (!seen) return;
   W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; T += still?0:dt; const k = still?1:1-Math.exp(-5.5*dt), was = pos; pos += (goal-pos)*k; vel += ((pos-was)/Math.max(dt,.001)-vel)*.15; mx += (px-mx)*k*.8; my += (py-my)*k*.8;
   const cur = mod(Math.round(goal),N); if (cur!==active) show(cur);
-  const small = W<760, R = Math.max(W*.86,small?620:900), step = small?.31:Math.min(.225,H*.31/R), base = Math.min(H*(small?.47:.48),W*(small?.86:.40)), cx = W/2, cy = H*(small?.46:.465)+R;
+  const small = W<760, R = Math.max(W*.86,small?620:900), step = small?.31:Math.min(.225,H*.31/R), top = title.offsetTop+title.offsetHeight+6, room = H-(small?150:200)-top, base = Math.min(H*(small?.47:.48),W*(small?.86:.40),room*1300/(TALL*1.14)), cx = W/2, cy = top+room/2+R; // the chosen piece always sits between the title and the caption
   for (const it of items) { const d = wrap(it.i-pos), a = Math.abs(d); it.el.style.visibility = a>4.6 ? 'hidden' : 'visible'; if (a>4.6) continue;
     const f = 1-smooth(a), th = d*step+Math.sign(d)*smooth(a)*step*.16, s = base*(.80+.34*f)/1300, w = it.w.w*s, h = it.w.h*s, r = R+f*H*.02;
     const sway = still?0:Math.sin(T*.8+it.i*1.7)*.012*(1-f*.5)-Math.max(-.06,Math.min(.06,vel*.012));
