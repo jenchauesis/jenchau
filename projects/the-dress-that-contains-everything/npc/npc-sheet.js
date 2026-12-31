@@ -53,7 +53,7 @@
       eyebrow: 'Woven Realm · NPC design sheet',
       title: 'Folk of the <em>woven realm.</em>',
       lede: 'Eight townsfolk and a camel, wound from twine and dressed in cloth, keep the weaving city at work. Each one is a real-time 3D character with three seamless loops: a walk matched to its speed in Unreal, an idle, and a gesture from its trade.',
-      tags: 'Character design · Blender · Unreal Engine AI',
+      tags: 'Character design · Blender · Unreal Engine',
       foot: ['8 citizens and a camel · 18 walking the city in Unreal', 'Real-time GLB · drag to orbit'],
       kind: 'thread-and-twine', mesh: 'baked thread detail',
       cast: [
