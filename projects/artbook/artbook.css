@@ -36,4 +36,4 @@ img{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .scr{z-index:-1}
 @page{size:1600px 900px;margin:0}
-@media print{html,body{background:none}.bar,.tabs,.live{display:none!important}.book{zoom:1;width:1600px}.group>.s,.s{display:grid!important;animation:none!important;break-after:page;break-inside:avoid;width:1600px;height:900px;padding:0}.book>:last-child{break-after:auto}.s img,.s figure{filter:none!important}}
+@media print{html,body{background:none}.bar,.tabs,.live{display:none!important}.book{zoom:1;width:1600px}.group>.s,.s{display:grid!important;animation:none!important;break-after:page;break-inside:avoid;width:1600px;height:900px;padding:0}.book>:last-child{break-after:auto}.s.live{display:none!important}.s img,.s figure{filter:none!important}}
