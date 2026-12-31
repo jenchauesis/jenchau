@@ -13,13 +13,13 @@ export const BOXES = [
    line:'A couture atelier becomes a gateway to worlds shaped by paper, thread and porcelain.', url:SITE+'the-dress-that-contains-everything/',
    bg:'#150d12', glow:'#6b3440', key:'#fff1e4', rim:'#c05a78', ki:1.7, ei:.6, tilt:.05, yaw:-.16, s:1.0, bloom:.34},
   {file:'chromanoise.glb', name:'Chromanoise', kind:'Character design and game design document, 2026',
-   line:'In a monochrome world where music is a crime, three rebels protect the last recorded sounds.', url:SITE+'chromanoise/',
+   line:'In a monochrome world where music is a crime, three rebels protect the last recorded sounds.', url:SITE+'chromanoise/artbook/',
    bg:'#050508', glow:'#1f2c4d', key:'#eaf2ff', rim:'#b388ff', ki:1.2, ei:.75, tilt:.06, yaw:-.30, s:.98, bloom:.26},
   {file:'unassigned.glb', name:'Unassigned', kind:'Third-person narrative chapter, Unreal Engine 5 and Blender, 2026',
-   line:'An underwater dark fairy tale about a kingdom that gives every creature a purpose, and what happens to those who do not belong.', url:SITE+'the-unassigned/',
+   line:'An underwater dark fairy tale about a kingdom that gives every creature a purpose, and what happens to those who do not belong.', url:SITE+'the-unassigned/artbook/',
    bg:'#100b0b', glow:'#1f4a44', key:'#fff0df', rim:'#58c7b0', ki:2.1, ei:.6, tilt:.04, yaw:.12, s:1.0, bloom:.36},
   {file:'yema.glb', name:'Yema Moon Boutique', kind:'Playable watch boutique, Unreal Engine 5, 2026',
-   line:'A playable watch boutique on the Moon, where the watch you wear changes what you can do.', url:SITE+'yema-moon-boutique/',
+   line:'A playable watch boutique on the Moon, where the watch you wear changes what you can do.', url:SITE+'yema-moon-boutique/artbook/',
    bg:'#07080d', glow:'#1b2a55', key:'#ffe9d2', rim:'#ff8a3c', ki:1.7, ei:1.0, tilt:.40, yaw:-.20, s:.90, bloom:.10}
 ];
 const N = BOXES.length, SETS = innerWidth < 800 ? 2 : 3, M = N*SETS, $ = id => document.getElementById('gb-'+id);
@@ -79,7 +79,7 @@ function show(i) {
   active = i; const b = BOXES[i]; stage.style.setProperty('--gb-glow',b.glow);
   [...tabs.querySelectorAll('button')].forEach((t,k) => t.setAttribute('aria-current',k===i));
   const s = stage.querySelectorAll('.gb-swap'); s.forEach(e => e.classList.add('off')); clearTimeout(timer);
-  timer = setTimeout(() => { $('name').textContent = b.name; $('kind').textContent = b.kind; $('line').textContent = b.line; $('go').href = b.url; s.forEach(e => e.classList.remove('off')); }, still||!$('name').textContent ? 0 : 260);
+  timer = setTimeout(() => { $('name').textContent = b.name; $('kind').textContent = b.kind; $('line').textContent = b.line; $('go').href = b.url; $('go').textContent = b.url.endsWith('/artbook/') ? 'Open the artbook' : 'View project'; s.forEach(e => e.classList.remove('off')); }, still||!$('name').textContent ? 0 : 260);
 }
 show(0);
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('open').onclick = () => setOpen(openT?0:1);

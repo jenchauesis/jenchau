@@ -1,0 +1,21 @@
+/* Digital Fashion, Character & Game Art: paper cut-outs on a semicircle. Markup is injected by build.mjs */
+html:not(.pc-on) .pc-stage,html.pc-on #art-work .work-category-header,html.pc-on #art-work .projects-grid{display:none}
+.pc-stage{--pc-ink:#121110;position:relative;width:100vw;margin-inline:calc(50% - 50vw);height:calc(100svh - var(--header-height,0px) - var(--filter-height,0px));min-height:640px;max-height:1080px;overflow:hidden;isolation:isolate;background:radial-gradient(80% 70% at 50% 30%,#e4e2dd,#cfccc6);color:var(--pc-ink);font:16px/1.55 var(--font-mono);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.pc-stage:active{cursor:grabbing}
+.pc-stage *{box-sizing:border-box;min-width:0}
+.pc-stage :focus-visible{outline:3px solid var(--pc-ink);outline-offset:4px}
+.pc-title{position:absolute;z-index:0;top:clamp(18px,3.4vh,40px);left:0;right:0;margin:0;text-align:center;font:italic 700 clamp(34px,6.2vw,96px)/.98 var(--font-serif);letter-spacing:-.02em;pointer-events:none}
+.pc-title span{display:block}.pc-title span:first-child{translate:-9vw 0}.pc-title span:last-child{translate:7vw 0}
+.pc-arc{position:absolute;inset:0;z-index:1;perspective:1600px;transform-style:flat}
+.pc-item{position:absolute;left:0;top:0;border:0;padding:0;background:none;color:inherit;transform-origin:50% 50%;will-change:transform;cursor:inherit;text-decoration:none;-webkit-user-drag:none}
+.pc-item img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform;-webkit-user-drag:none}
+.pc-cap{position:absolute;z-index:200;left:50%;bottom:clamp(16px,3.2vh,34px);translate:-50% 0;width:min(560px,calc(100vw - 150px));text-align:center;transition:opacity .25s}
+.pc-cap.off{opacity:0}
+.pc-cap p{margin:0;font-size:14px;color:#45413c}.pc-cap h4{margin:2px 0 4px;font:italic 700 clamp(28px,3.4vw,46px)/1.05 var(--font-serif);text-wrap:balance}
+.pc-cap #pc-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px}
+.pc-cap a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--pc-ink);color:#f4f1ea;text-decoration:none;font-size:14px}
+.pc-arrow{position:absolute;z-index:200;bottom:clamp(20px,4vh,44px);width:48px;height:48px;border-radius:50%;border:1.5px solid var(--pc-ink);background:#ffffff73;color:var(--pc-ink);font:18px/1 var(--font-mono);cursor:pointer}
+.pc-prev{left:clamp(14px,3.4vw,48px)}.pc-next{right:clamp(14px,3.4vw,48px)}
+@media(max-width:760px){.pc-title span:first-child{translate:-4vw 0}.pc-title span:last-child{translate:3vw 0}.pc-cap{width:calc(100vw - 140px)}.pc-cap #pc-line{display:none}.pc-cap a{margin-top:8px}}
+
+@media(min-width:761px){.pc-title{font-size:clamp(34px,4.7vw,84px)}.pc-title span,.pc-title span:first-child,.pc-title span:last-child{display:inline;translate:none}}
