@@ -6,5 +6,5 @@ document.querySelectorAll('.group').forEach((g,n) => { const s = [...g.children]
   bar.addEventListener('keydown', e => { const d = {ArrowRight:1,ArrowLeft:-1}[e.key]; if (!d) return; e.preventDefault(); const c = s.findIndex(x => x.classList.contains('on')); pick((c+d+s.length)%s.length,true); });
   g.append(bar); pick(0); });
 document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => { const s = b.closest('.s'), on = s.classList.toggle(b.dataset.toggle); b.setAttribute('aria-pressed',on); });
-// Heavy 3D scenes start on click, so the book stays light and the page keeps scrolling past them.
-document.querySelectorAll('[data-embed]').forEach(b => b.onclick = () => { const f = document.createElement('iframe'), s = b.closest('.s'); f.src = b.dataset.embed; f.title = b.dataset.title; f.allow = 'fullscreen'; f.allowFullscreen = true; s.append(f); s.classList.add('playing'); f.focus(); });
+// Videos and heavy 3D scenes start on click, so the book stays light and the page keeps scrolling past them.
+document.querySelectorAll('[data-embed]').forEach(b => b.onclick = () => { const f = document.createElement('iframe'), s = b.closest('.screen') || b.closest('.s'); f.src = b.dataset.embed; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; s.append(f); s.classList.add('playing'); f.focus(); });

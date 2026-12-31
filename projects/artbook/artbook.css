@@ -37,3 +37,7 @@ img{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none}
 .scr{z-index:-1}
 @page{size:1600px 900px;margin:0}
 @media print{html,body{background:none}.bar,.tabs,.live{display:none!important}.book{zoom:1;width:1600px}.group>.s,.s{display:grid!important;animation:none!important;break-after:page;break-inside:avoid;width:1600px;height:900px;padding:0}.book>:last-child{break-after:auto}.s.live{display:none!important}.s img,.s figure{filter:none!important}}
+.vid{display:flex;flex-direction:column;gap:14px;padding-right:14px}.vid .screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}.vid img{width:100%;height:100%;object-fit:cover}.vid figcaption{font-size:20px}
+.vid button{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;border-radius:var(--round,99px);background:var(--accent);color:var(--onaccent);font:600 21px/1 var(--body);cursor:pointer}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid .playing button{display:none}
+@media screen and (max-width:760px){.vid button{font-size:16px;min-height:48px;left:12px;bottom:12px}.vid figcaption{font-size:15px}}
