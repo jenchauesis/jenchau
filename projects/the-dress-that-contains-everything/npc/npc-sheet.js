@@ -6,7 +6,7 @@
       eyebrow: 'Origami Gothic · NPC design sheet',
       title: 'Citizens of the <em>paper city.</em>',
       lede: 'Nine papercraft townsfolk turn the Origami Gothic streets into a living city. Each one is a real-time 3D character with three seamless loops: a walk matched to its speed in Unreal, an idle, and a gesture of its own.',
-      tags: 'Character design · Blender · Unreal Engine AI',
+      tags: 'Character design · Blender · Unreal Engine',
       foot: ['9 citizens · 44 walking the city in Unreal', 'Real-time GLB · drag to orbit'],
       cast: [
         { id: 'aristocrat', name: 'Aristocrat', role: 'Old money · the boulevard',
