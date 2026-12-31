@@ -1,5 +1,5 @@
-/* Phones and tablets. Loaded last on the homepage and the project pages; mouse-driven desktops wider than 1100px never match. */
-@media(max-width:1100px),(hover:none) and (pointer:coarse){
+/* Phones and tablets. Loaded last on the homepage and the project pages; mouse-driven desktops wider than 1200px never match. */
+@media(max-width:1200px),(hover:none) and (pointer:coarse){
 /* The pixel face is unreadable at label size on a handheld: labels move to Space Mono, the logo keeps the pixels. */
 :root{--font-pixel:'Space Mono',monospace;--text-dim:rgba(239,239,239,.74)}
 html{-webkit-text-size-adjust:100%}
