@@ -1,0 +1,39 @@
+/* Shared engine for the GDD artbooks. A page is a 1600x900 sheet on a 16x9 grid (one cell = 100px).
+   Screen: sheets scale to the window, .group shows one tab at a time. Print / PDF: every tab becomes its own page. Phones: sheets reflow. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--desk);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px clamp(12px,2vw,28px);background:var(--desk);color:var(--deskink);font:15px/1.2 var(--body)}
+.bar a,.bar button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--round,99px);text-decoration:none;font:inherit;color:inherit;background:none;border:1px solid color-mix(in srgb,currentColor 35%,transparent);cursor:pointer;white-space:nowrap}
+.bar .dl{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:700}
+.bar .home{border:0;padding-left:0}.bar .sp{flex:1}
+.book{width:1600px;zoom:var(--z,1);margin-inline:auto}
+.s{position:relative;width:1600px;height:900px;overflow:hidden;display:grid;grid-template:repeat(9,100px)/repeat(16,100px);background:var(--paper);color:var(--ink);font:23px/1.45 var(--body);isolation:isolate}
+.s>*{grid-area:var(--a);min-width:0;min-height:0}
+.s h1,.s h2,.s h3{font-family:var(--display);font-weight:var(--dw,400);line-height:1.04;text-wrap:balance}
+.s h2{font-size:58px}.s h3{font-size:30px;line-height:1.15}
+.s p+p{margin-top:.6em}.s small,.cap{font-size:18px;line-height:1.4}
+.im{overflow:hidden}.im img{width:100%;height:100%;object-fit:cover}
+.fit{display:flex;align-items:flex-end;justify-content:center}.fit img{width:100%;height:100%;object-fit:contain;object-position:var(--p,50% 100%)}
+.pad{padding:40px}.mid{align-self:center}.end{align-self:end}
+.folio{position:absolute;right:44px;bottom:26px;font-size:16px;z-index:5}
+.over{z-index:2}.under{z-index:-1}
+.group{position:relative}.group>.s{display:none}.group>.s.on{display:grid;animation:turn .45s ease-out}
+@keyframes turn{from{opacity:.2;transform:translateX(26px)}}
+.tabs{position:absolute;width:max-content;max-width:1560px;z-index:6;display:flex;gap:8px;left:50%;bottom:18px;translate:-50% 0}
+.tabs button{white-space:nowrap;font:600 18px/1 var(--body);min-height:46px;padding:0 24px;border-radius:var(--round,99px);border:1.5px solid var(--tabink,var(--ink));background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--tabink,var(--ink));cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--tabink,var(--ink));color:var(--paper)}
+@media screen and (max-width:760px){.bar{padding:8px 12px}.bar .opt{display:none}.book,.s{width:100%;zoom:1}
+.s,.group>.s.on{display:flex;flex-direction:column;gap:18px;height:auto;padding:34px 20px 40px!important;font-size:16px!important}.s>*{width:100%;height:auto;margin:0!important;padding-left:0!important;padding-right:0!important}
+.s h1{font-size:clamp(34px,11.5vw,56px)!important;overflow-wrap:anywhere}.s h2{font-size:33px!important}.s h3{font-size:22px!important}.s p{font-size:17px!important}.s small,.cap{font-size:14px!important}
+.book>.s:first-child{min-height:calc(86svh - 60px);justify-content:flex-end}
+.s>.card,.s>[class~=plate]{padding:20px!important}
+.im:not(.under) img{height:auto;max-height:60svh}.s>.im.under{position:absolute;inset:0;height:100%}.s>.scr{display:block!important;position:absolute;inset:0;height:100%}
+.fit img{height:auto;max-height:46svh}.tabs{position:sticky;left:0;bottom:0;translate:0;width:auto;overflow-x:auto;padding:10px 12px;background:var(--desk)}.tabs button{flex:none;font-size:15px;padding:0 16px}
+.deco:not(.scr){display:none!important}.folioed::before{display:none}.row{flex-wrap:wrap}.cut .in,.cut img{height:auto!important}.acts li .cut{height:auto!important}.kv{font-size:16px!important}.lab{padding-left:16px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.scr{z-index:-1}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{background:none}.bar,.tabs,.live{display:none!important}.book{zoom:1;width:1600px}.group>.s,.s{display:grid!important;animation:none!important;break-after:page;break-inside:avoid;width:1600px;height:900px;padding:0}.book>:last-child{break-after:auto}.s img,.s figure{filter:none!important}}

@@ -1,0 +1,17 @@
+@font-face{font-family:'Saira Semi Condensed';src:url('/assets/artbook/fonts/saira-semi-condensed-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Saira Semi Condensed';src:url('/assets/artbook/fonts/saira-semi-condensed-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/assets/artbook/fonts/dm-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/assets/artbook/fonts/dm-sans-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+:root{--desk:#0d131d;--deskink:#dfe3e6;--paper:#dadee0;--ink:#101722;--accent:#ef6a2b;--onaccent:#101722;--display:'Saira Semi Condensed',sans-serif;--body:'DM Sans',sans-serif;--dw:700;--round:6px}
+.s h2{font-size:72px;letter-spacing:-.02em;line-height:.98}.s h3{font-size:30px}
+.night{--paper:#101722;--ink:#e4e8ea}.lunar{background:radial-gradient(circle at 78% 30%,#eef0f1 0 8%,#0000 40%),radial-gradient(circle at 20% 85%,#c5cacd 0 10%,#0000 34%),#dadee0}
+.oct{clip-path:polygon(8% 0,92% 0,100% 12%,100% 88%,92% 100%,8% 100%,0 88%,0 12%)}
+.dial{position:absolute;border-radius:50%;border:2px solid currentColor;opacity:.2}.dial::before{content:"";position:absolute;inset:14px;border-radius:50%;background:repeating-conic-gradient(currentColor 0 .5deg,#0000 .5deg 6deg);mask:radial-gradient(circle,#0000 0 66%,#000 66.4%)}
+.row{display:flex}.watches{align-items:flex-end;justify-content:space-between}.watches figure{flex:1;min-width:0;text-align:center}.watches img{height:380px;width:100%;object-fit:contain;filter:drop-shadow(0 22px 20px #0007)}.watches figcaption{font-size:20px;margin-top:14px}
+.path{display:grid;grid-template-columns:repeat(5,1fr)}.path li{border-top:4px solid var(--accent);padding:20px 22px 0 0;position:relative}.path li::before{content:"";position:absolute;top:-13px;left:0;width:22px;height:22px;border-radius:50%;background:var(--paper);border:4px solid var(--accent)}
+.big{font:700 30px/1.25 var(--display)}
+.team td{padding:14px 30px 14px 0;border-top:2px solid #10172233}.team{border-collapse:collapse;width:100%}
+.pw{display:flex;flex-direction:column}.pw .im{height:330px}.pw>div{padding:22px 26px 0 0}
+@media screen and (max-width:760px){.s h2{font-size:38px}.watches{flex-wrap:wrap;gap:14px;justify-content:center}.watches figure{flex:0 0 44%}.watches img{height:190px}.path{grid-template-columns:1fr 1fr;gap:26px 0}.dial{display:none}.big{font-size:20px}}
+@media screen and (max-width:760px){.s>.im.under img{translate:none!important;scale:none!important;object-position:70% 50%}}

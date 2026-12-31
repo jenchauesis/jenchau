@@ -83,6 +83,21 @@ await cp('projects/gamebox/models', `${output}/assets/gamebox`, { recursive: tru
 await copyFile('projects/gamebox/gamebox.bundle.js', `${output}/assets/gamebox/gamebox.js`);
 await copyFile('projects/gamebox/gamebox.css', `${output}/assets/gamebox/gamebox.css`);
 const gameStage = (await readFile('projects/gamebox/stage.html', 'utf8')).replaceAll('\r\n', '\n');
+// Artbook editions of the GDDs: one page per project, the same markup prints to the downloadable PDF (see scripts/artbook-pdf.py).
+await cp('projects/artbook', `${output}/assets/artbook`, { recursive: true, filter: file => !file.endsWith('.html') });
+for (const [slug, title] of [['chromanoise', 'Chromanoise'], ['the-dress-that-contains-everything', 'The Dress That Contains Everything'], ['the-unassigned', 'The Unassigned'], ['yema-moon-boutique', 'YEMA Moon Boutique']]) {
+  const sheets = await readFile(`projects/artbook/${slug}.html`, 'utf8');
+  await mkdir(`${output}/projects/${slug}/artbook`, { recursive: true });
+  await writeFile(`${output}/projects/${slug}/artbook/index.html`, `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}, artbook | Jen Chau</title><meta name="description" content="Interactive artbook and game design document of ${title} by Jen Chau, with a PDF edition.">
+<link rel="stylesheet" href="/assets/artbook/artbook.css"><link rel="stylesheet" href="/assets/artbook/${slug}.css"></head><body>
+<nav class="bar" aria-label="Artbook"><a class="home" href="/#game-work">‹ Portfolio</a><span class="sp"></span><a class="opt" href="/projects/${slug}/">Full document</a><a class="dl" href="/assets/artbook/pdf/${slug}.pdf" download="${title} - Jen Chau.pdf">Download PDF</a></nav>
+<main class="book">
+${sheets}</main>
+<script type="module" src="/assets/artbook/artbook.js"></script></body></html>
+`);
+}
 await cp('projects/papercut/img', `${output}/assets/papercut`, { recursive: true });
 await copyFile('projects/papercut/papercut.js', `${output}/assets/papercut/papercut.js`);
 await copyFile('projects/papercut/papercut.css', `${output}/assets/papercut/papercut.css`);

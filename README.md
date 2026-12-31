@@ -37,3 +37,9 @@ The 3D boxes in the Game Design section live in `projects/gamebox`. Edit names,
 texts and links in the `BOXES` list of `gamebox.js`, then rebuild the bundle:
 `npm i three@0.188.0 && npx esbuild projects/gamebox/gamebox.js --bundle --minify --format=esm --outfile=projects/gamebox/gamebox.bundle.js`
 Visitors without WebGL see the original project cards instead.
+
+## Paper cut-outs and artbooks
+
+- `projects/papercut`: the semicircle gallery of the Digital Fashion section. Texts and links are in the `WORKS` list of `papercut.js`; each project has three layers in `img`.
+- `projects/artbook`: one HTML + CSS pair per game. Pages are 1600x900 sheets; tabs (`.group`) become separate pages in the PDF.
+- After editing an artbook: `node build.mjs && python scripts/artbook-pdf.py`, then commit the new files in `projects/artbook/pdf`.
