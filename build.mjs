@@ -83,7 +83,18 @@ await cp('projects/gamebox/models', `${output}/assets/gamebox`, { recursive: tru
 await copyFile('projects/gamebox/gamebox.bundle.js', `${output}/assets/gamebox/gamebox.js`);
 await copyFile('projects/gamebox/gamebox.css', `${output}/assets/gamebox/gamebox.css`);
 const gameStage = (await readFile('projects/gamebox/stage.html', 'utf8')).replaceAll('\r\n', '\n');
-const gameHead = `<link rel="stylesheet" href="/assets/gamebox/gamebox.css">
+await cp('projects/papercut/img', `${output}/assets/papercut`, { recursive: true });
+await copyFile('projects/papercut/papercut.js', `${output}/assets/papercut/papercut.js`);
+await copyFile('projects/papercut/papercut.css', `${output}/assets/papercut/papercut.css`);
+const paperStage = (await readFile('projects/papercut/stage.html', 'utf8')).replaceAll('\r\n', '\n');
+function addPaperStage(html) {
+  const mark = '    <div class="projects-grid" id="projects-grid-main">';
+  if (html.split(mark).length !== 2) throw new Error('Missing Digital Fashion grid');
+  return html.replace(mark, () => paperStage + mark);
+}
+const gameHead = `<link rel="stylesheet" href="/assets/papercut/papercut.css">
+<script>document.documentElement.classList.add('pc-on')</script>
+<link rel="stylesheet" href="/assets/gamebox/gamebox.css">
 <script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('gb-on')}catch(e){}</script>
 `;
 function addGameBoxes(html) {
@@ -170,9 +181,9 @@ function openProject(id) {
       view.replaceWith(link);
     }
 `);
-await writeFile(`${output}/index.html`, addGameBoxes(homepage)
+await writeFile(`${output}/index.html`, addPaperStage(addGameBoxes(homepage))
   .replace('</head>', () => gameHead + '</head>')
-  .replace('</body>', () => `<script type="module">if(document.documentElement.classList.contains('gb-on'))import('/assets/gamebox/gamebox.js').catch(e=>{console.error(e);document.documentElement.classList.remove('gb-on')})</script>\n</body>`));
+  .replace('</body>', () => `<script type="module">import('/assets/papercut/papercut.js').catch(e=>{console.error(e);document.documentElement.classList.remove('pc-on')});if(document.documentElement.classList.contains('gb-on'))import('/assets/gamebox/gamebox.js').catch(e=>{console.error(e);document.documentElement.classList.remove('gb-on')})</script>\n</body>`));
 
 const head = between('<!DOCTYPE html>', '</head>');
 const markup = popup
