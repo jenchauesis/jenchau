@@ -17,10 +17,11 @@ const { pdata, MACARTHUR_BOOK_PAGES, yemaCanvaEmbed } = runInNewContext(
   `${dataSource}\n({ pdata, MACARTHUR_BOOK_PAGES, yemaCanvaEmbed })`
 );
 pdata.theUnassigned = unassigned;
+// Retired from the public portfolio; original source remains in index.html.
+delete pdata.parislying;
 const slugs = {
   theUnassigned: 'the-unassigned',
   yemaMoon: 'yema-moon-boutique',
-  parislying: 'paris-is-lying',
   alpinerae: 'the-alpine-rae',
   greaterquiirylu: 'the-greater-quiirylu',
   watchdesign: 'watch-design',
@@ -55,6 +56,7 @@ const eoyCard = "      <a class=\"game-coming-card reveal paris-project-card yem
 
 const output = 'dist';
 await mkdir(`${output}/projects`, { recursive: true });
+await rm(`${output}/projects/paris-is-lying`, { recursive: true, force: true });
 await copyFile('portrait.jpg', `${output}/portrait.jpg`);
 await copyFile('projects/filters.js', `${output}/project-filters.js`);
 await cp('projects/media', `${output}/assets/unassigned`, { recursive: true });
@@ -85,7 +87,10 @@ const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]
     media: project.media.some(item => item.video) ? [{ video: true }] : [],
   },
 ]));
+const retiredCard = /^      <div class="game-coming-card reveal paris-project-card"[^\n]*openModal\('parislying'\)[^\n]*\n[\s\S]*?^      <\/div>\n/gm;
+if ([...source.matchAll(retiredCard)].length !== 1) throw new Error('Expected one retired project card');
 const homepage = source
+  .replace(retiredCard, '')
   .replace(popup, '')
   .replace(between('  <ul class="nav-links">', '  </ul>'), `  <ul class="nav-links">
     <li><a href="#about">ABOUT</a></li>
@@ -217,3 +222,4 @@ if (MACARTHUR_BOOK_PAGES.length) {
   await writeFile(`${output}/projects/${slug}/index.html`, page);
 }
 console.log(`Built homepage and ${Object.keys(pages).length + 2} project pages.`);
+
