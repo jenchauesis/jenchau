@@ -1,0 +1,36 @@
+/* Game Design: 3D box collection. Markup is injected by build.mjs, behaviour lives in gamebox.js */
+.gb-stage *{box-sizing:border-box;min-width:0}
+.gb-stage button,.gb-stage a{font:inherit;color:inherit}
+.gb-stage :focus-visible{outline:2px solid #c6ff3d;outline-offset:3px}
+.gb-top>*{pointer-events:auto}
+html:not(.gb-on) .gb-stage,html.gb-on .gb-cards{display:none}
+.gb-stage{position:relative;width:100vw;margin-inline:calc(50% - 50vw);height:calc(100svh - var(--header-height,0px) - var(--filter-height,0px));min-height:600px;max-height:1100px;color:#f3f0ea;font:16px/1.55 var(--font-mono);overflow:hidden;isolation:isolate;background:radial-gradient(60% 55% at 50% 45%,var(--gb-glow),transparent 75%),#080808;transition:--gb-glow 1s}
+@property --gb-glow{syntax:"<color>";inherits:true;initial-value:#6b3440}
+#gb-view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;z-index:0}
+#gb-view:active{cursor:grabbing}
+.gb-top{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;padding:22px clamp(16px,3.4vw,48px);z-index:2;pointer-events:none}
+.gb-modes{display:flex;border:1px solid #ffffff3a;border-radius:99px;padding:3px;background:#0007}
+.gb-modes button{border:0;background:none;border-radius:99px;min-height:38px;padding:0 18px;font-size:14px;cursor:pointer}
+.gb-modes button[aria-pressed=true]{background:#c6ff3d;color:#0a0a0a;font-weight:700}
+.gb-info{position:absolute;inset:auto 0 0;z-index:2;padding:90px clamp(16px,3.4vw,48px) 20px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px 48px;align-items:end;background:linear-gradient(transparent,#050505e0 48%);pointer-events:none}
+.gb-info a,.gb-info button{pointer-events:auto}
+.gb-info h4{margin:6px 0 0;font:italic 700 clamp(30px,4.6vw,64px)/1.02 "Playfair Display",Georgia,serif;text-wrap:balance}
+.gb-kind{margin:0;color:#b3aea6;font-size:14px}
+#gb-line{margin:0 0 14px;max-width:46ch;color:#ddd8cf}
+.gb-acts{display:flex;flex-wrap:wrap;gap:10px}
+.gb-acts a,.gb-acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;text-decoration:none;font-size:14px;cursor:pointer}
+.gb-acts button{background:#f3f0ea;color:#0a0a0a;border:1px solid #f3f0ea;font-weight:700}
+.gb-acts a{border:1px solid #ffffff55;background:#0006}
+.gb-swap{transition:opacity .35s,transform .5s}.gb-swap.off{opacity:0;transform:translateY(12px)}
+.gb-rail{grid-column:1/-1;display:flex;align-items:stretch;gap:8px;margin-top:10px;border-top:1px solid #ffffff2b;padding-top:12px}
+.gb-rail ol{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.gb-rail li button{width:100%;min-height:44px;text-align:left;background:none;border:0;border-top:2px solid transparent;margin-top:-13px;padding:12px 0 0;font-size:13px;line-height:1.35;color:#b3aea6;cursor:pointer}
+.gb-rail li button[aria-current=true]{color:#f3f0ea;border-color:#c6ff3d}
+.gb-arrow{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#0006;cursor:pointer;flex:none;font-size:18px}
+#gb-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;z-index:1;pointer-events:none;transition:opacity .8s;font-size:14px;color:#b3aea6}
+#gb-load i{width:min(240px,60vw);height:2px;background:#ffffff26}#gb-load i::after{content:"";display:block;height:100%;width:var(--p,0%);background:#c6ff3d;transition:width .3s}
+#gb-load.done{opacity:0}
+.gb-hint{position:absolute;left:50%;top:10px;translate:-50% 0;z-index:2;font-size:13px;color:#d8d3ca;background:#0008;border-radius:99px;padding:7px 16px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.gb-stage.open .gb-hint{opacity:1}
+@media(max-width:760px){.gb-hint{top:74px}.gb-info{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:70px}#gb-line{font-size:14px;margin-bottom:10px}.gb-rail li button{font-size:0;min-height:26px;padding-top:0}.gb-rail li button::before{content:"";display:block;height:6px}.gb-rail{align-items:center;padding-top:8px}.gb-rail ol{gap:6px}.gb-rail li button{border-top:2px solid #ffffff33;margin:0}}
+@media(prefers-reduced-motion:reduce){.gb-stage *{transition:none!important}}

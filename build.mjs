@@ -78,6 +78,21 @@ for (const model of modelManifest.models) {
   await rm(`${eoyModels}/${model.id}`, {recursive:true,force:true});
 }
 
+// 3D game box collection for the Game Design section. The flat cards stay as the fallback when WebGL is missing.
+await cp('projects/gamebox/models', `${output}/assets/gamebox`, { recursive: true });
+await copyFile('projects/gamebox/gamebox.bundle.js', `${output}/assets/gamebox/gamebox.js`);
+await copyFile('projects/gamebox/gamebox.css', `${output}/assets/gamebox/gamebox.css`);
+const gameStage = (await readFile('projects/gamebox/stage.html', 'utf8')).replaceAll('\r\n', '\n');
+const gameHead = `<link rel="stylesheet" href="/assets/gamebox/gamebox.css">
+<script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('gb-on')}catch(e){}</script>
+`;
+function addGameBoxes(html) {
+  const first = html.indexOf(eoyCard);
+  const end = html.indexOf('\n    </div>\n\n    <!-- VISUAL MERCHANDISING', first);
+  if (first === -1 || end === -1) throw new Error('Missing Game Design cards');
+  return html.slice(0, first) + gameStage + '      <div class="gb-cards">\n' + html.slice(first, end) + '\n      </div>' + html.slice(end);
+}
+
 await copyFile('projects/design-docs.css', `${output}/projects/design-docs.css`);
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
@@ -155,7 +170,9 @@ function openProject(id) {
       view.replaceWith(link);
     }
 `);
-await writeFile(`${output}/index.html`, homepage);
+await writeFile(`${output}/index.html`, addGameBoxes(homepage)
+  .replace('</head>', () => gameHead + '</head>')
+  .replace('</body>', () => `<script type="module">if(document.documentElement.classList.contains('gb-on'))import('/assets/gamebox/gamebox.js').catch(e=>{console.error(e);document.documentElement.classList.remove('gb-on')})</script>\n</body>`));
 
 const head = between('<!DOCTYPE html>', '</head>');
 const markup = popup

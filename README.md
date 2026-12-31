@@ -30,3 +30,10 @@ Keep editing the project entries in `pdata` inside `index.html`. The build
 generates a standalone page for each entry and connects the homepage cards to
 those pages. If a published project title changes, add its existing URL slug
 to the `slugs` map in `build.mjs` to preserve shared links.
+
+## Game box collection
+
+The 3D boxes in the Game Design section live in `projects/gamebox`. Edit names,
+texts and links in the `BOXES` list of `gamebox.js`, then rebuild the bundle:
+`npm i three@0.188.0 && npx esbuild projects/gamebox/gamebox.js --bundle --minify --format=esm --outfile=projects/gamebox/gamebox.bundle.js`
+Visitors without WebGL see the original project cards instead.
