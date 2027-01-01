@@ -121,6 +121,15 @@ function addGameBoxes(html) {
 
 await copyFile('projects/design-docs.css', `${output}/projects/design-docs.css`);
 await copyFile('projects/responsive.css', `${output}/projects/responsive.css`);
+// Visual Merchandising is off the homepage at Jen's request (Jan 2027). Its cards stay in index.html and its project pages
+// stay reachable by link: drop this call from the homepage write to bring the section back.
+function hideVisualMerchandising(html) {
+  const first = html.indexOf('    <!-- VISUAL MERCHANDISING / SPATIAL DESIGN -->'), end = html.indexOf('    <!-- LUXURY PRODUCT PACKSHOT -->');
+  const button = '<button class="category-btn" data-cat="vm">VISUAL MERCHANDISING</button>';
+  if (first === -1 || end < first || !html.includes(button)) throw new Error('Missing Visual Merchandising section');
+  return (html.slice(0, first) + html.slice(end)).replace(button, '')
+    .replace(/(work-category-kicker">)0([3-6])( \/)/g, (_, open, n, rest) => `${open}0${n - 1}${rest}`);
+}
 const handheld = '<link rel="stylesheet" href="/projects/responsive.css">';
 
 const homepageData = Object.fromEntries(Object.entries(pdata).map(([id, project]) => [
@@ -199,7 +208,7 @@ function openProject(id) {
       view.replaceWith(link);
     }
 `);
-await writeFile(`${output}/index.html`, addPaperStage(addGameBoxes(homepage))
+await writeFile(`${output}/index.html`, hideVisualMerchandising(addPaperStage(addGameBoxes(homepage)))
   .replace('</head>', () => gameHead + '</head>')
   .replace('</body>', () => `<script type="module">import('/assets/papercut/papercut.js').catch(e=>{console.error(e);document.documentElement.classList.remove('pc-on')});if(document.documentElement.classList.contains('gb-on'))import('/assets/gamebox/gamebox.js').catch(e=>{console.error(e);document.documentElement.classList.remove('gb-on')})</script>\n</body>`));
 
