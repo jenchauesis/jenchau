@@ -2,14 +2,14 @@ const filterBar = document.querySelector('.category-nav');
 const header = document.querySelector('body > nav');
 const collection = document.getElementById('projects');
 const buttons = [...filterBar.querySelectorAll('.category-btn')];
-const sectionIDs = {
+const sectionIDs = Object.fromEntries(Object.entries({
   fashion: 'visual-fragments',
   game: 'game-work',
   art: 'art-work',
   vm: 'vm-work',
   creature: 'creature-work',
   packshot: 'packshot-work',
-};
+}).filter(([, id]) => document.getElementById(id)));
 
 function selectCategory(category) {
   for (const [key, id] of Object.entries(sectionIDs)) {
